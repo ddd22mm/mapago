@@ -1,0 +1,5339 @@
+{
+  "schema": "mapago.four-policy-comparison.v1",
+  "completed_at_utc": "2026-11-30T16:26:27.430428+00:00",
+  "engine_version": "0.4.11",
+  "code": {
+    "git_head": "20e28372010cc99f3c420b35fcd0143e4f39b262",
+    "source_sha256": {
+      "mapago_tools/compare_four_policies.py": "28b168c0672c3388f0cb1273d8fbd722c441c44c730d90db7acab50117ad787f",
+      "mapago_tools/evaluate.py": "182065df777e9801dedc669a7fa7327e76f581e157e4a80f495aef725558d30b",
+      "mapago_tools/match.py": "e580048cf670afe97546738d9faabfb06d05793214f1b937976a4601826a88c6",
+      "mapago_tools/bots.py": "dcdf3125116f9a40a15bb5274f874cd5ed254efd1f03880b90cc43ec2af3a44a",
+      "mapago_tools/mjsoul_model.py": "5ec83bace42ba490c9f31fb369121da6dd58304d98bd7ae7346fe28dfba5fa5f",
+      "mapago_tools/strategy.py": "fee95a358a6b53390f149fce80bc1cd4d83354bce985e95b20dfa89617034c02",
+      "mapago_tools/engine_probe.py": "a25c8f280e54063e6a86ebdfedbd504593956a9f9972d3d112b12094bd109e46"
+    },
+    "scope": "HEAD identifies the base commit; source hashes identify the executed files"
+  },
+  "protocol": {
+    "mode": "hanchan",
+    "rule": "mjsoul",
+    "rule_factory": "GameRule.default_mjsoul",
+    "matches": 100,
+    "seed_blocks": 25,
+    "first_seed": 2026120200,
+    "last_seed": 2026120224,
+    "initial_dealer": 0,
+    "base_seat_order": [
+      "rule-based",
+      "mjsoul-imitation",
+      "tenhou-imitation",
+      "mixed-imitation"
+    ],
+    "seat_rotation": "left cyclic rotation by 0,1,2,3 for every seed; each policy plays every seat",
+    "primary_rank": "score midrank: tied scores share the average of their occupied ranks",
+    "engine_rank": "RiichiEnv ranks retained separately, including engine tie breaking",
+    "replay_verified": true,
+    "model_sha256_before": {
+      "mjsoul-imitation-v1": "d23504759dd8af876d68b06c2d7e52ef475af34a9bae1d29f350bc9946e46067",
+      "tenhou-imitation-v1": "b5b7476f580e26067a97871a751b69c39e4faed659e89aba74d94d533756f2b6",
+      "tenhou-mjsoul-mix-80-20-v1": "2898eddc086f992b2a802dfd9c13d014850679cbdd1d29a8a5b4fd190a463498"
+    },
+    "model_sha256_after": {
+      "mjsoul-imitation-v1": "d23504759dd8af876d68b06c2d7e52ef475af34a9bae1d29f350bc9946e46067",
+      "tenhou-imitation-v1": "b5b7476f580e26067a97871a751b69c39e4faed659e89aba74d94d533756f2b6",
+      "tenhou-mjsoul-mix-80-20-v1": "2898eddc086f992b2a802dfd9c13d014850679cbdd1d29a8a5b4fd190a463498"
+    },
+    "mixture": {
+      "tenhou_weight": 0.8,
+      "mjsoul_weight": 0.2,
+      "method": "linear blend of existing source ranker weights; no retraining",
+      "hash_scope": "canonical JSON of mixed policy id, features, and blended weights"
+    },
+    "training": "existing frozen checkpoints only; no fit or tuning on these benchmark seeds"
+  },
+  "policies": {
+    "rule-based-v1": {
+      "seat_samples": 100,
+      "rounds": 980,
+      "mean_midrank": 1.32,
+      "mean_score_delta": 25926,
+      "win_count": 363,
+      "win_rate": 0.3704081632653061,
+      "deal_in_claim_count": 58,
+      "deal_in_claims_per_round": 0.05918367346938776,
+      "mean_engine_rank": 1.32,
+      "engine_rank_counts": {
+        "1": 75,
+        "2": 20,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "mjsoul-imitation-v1": {
+      "seat_samples": 100,
+      "rounds": 980,
+      "mean_midrank": 2.85,
+      "mean_score_delta": -9330,
+      "win_count": 36,
+      "win_rate": 0.036734693877551024,
+      "deal_in_claim_count": 112,
+      "deal_in_claims_per_round": 0.11428571428571428,
+      "mean_engine_rank": 2.85,
+      "engine_rank_counts": {
+        "1": 7,
+        "2": 26,
+        "3": 42,
+        "4": 25
+      }
+    },
+    "tenhou-imitation-v1": {
+      "seat_samples": 100,
+      "rounds": 980,
+      "mean_midrank": 2.395,
+      "mean_score_delta": -2507,
+      "win_count": 65,
+      "win_rate": 0.0663265306122449,
+      "deal_in_claim_count": 36,
+      "deal_in_claims_per_round": 0.036734693877551024,
+      "mean_engine_rank": 2.39,
+      "engine_rank_counts": {
+        "1": 18,
+        "2": 45,
+        "3": 17,
+        "4": 20
+      }
+    },
+    "tenhou-mjsoul-mix-80-20-v1": {
+      "seat_samples": 100,
+      "rounds": 980,
+      "mean_midrank": 3.435,
+      "mean_score_delta": -14089,
+      "win_count": 47,
+      "win_rate": 0.04795918367346939,
+      "deal_in_claim_count": 74,
+      "deal_in_claims_per_round": 0.07551020408163266,
+      "mean_engine_rank": 3.44,
+      "engine_rank_counts": {
+        "2": 9,
+        "3": 38,
+        "4": 53
+      }
+    }
+  },
+  "matches": [
+    {
+      "seed": 2026120200,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 7,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 50900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 25900,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 7
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": -700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25700,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 42100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 17100,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 7
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 7700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -17300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7
+        }
+      ]
+    },
+    {
+      "seed": 2026120200,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 6700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -18300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 41600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 16600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 4900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -20100,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 46800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 21800,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120200,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 17300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7700,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 14500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10500,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 30600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 5600,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 37600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 12600,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120200,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 3600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -21400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 43200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18200,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8800,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 37000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 12000,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120201,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 43300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18300,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 17300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 35700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 10700,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 3700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -21300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120201,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 42600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 17600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 8100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16900,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 32900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7900,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120201,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 41100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 16100,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 4400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -20600,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 47800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22800,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 6700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -18300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120201,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11800,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 29100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4100,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 42700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 17700,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 15000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -10000,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120202,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 31800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6800,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 44700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 19700,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 16000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -9000,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 7500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -17500,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120202,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 15200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -9800,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 44000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 19000,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 1600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -23400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 39200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 14200,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120202,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 42600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 17600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 1900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -23100,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 40100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 15100,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 15400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -9600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120202,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 4400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -20600,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 44900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 19900,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 11900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -13100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 38800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 13800,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120203,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 43100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18100,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 11200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -13800,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 38500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 13500,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 7200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -17800,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120203,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 38500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 13500,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 20200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4800,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 6500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -18500,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 34800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 9800,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120203,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 45500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 20500,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25600,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 39400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 14400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 15700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -9300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120203,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 3200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -21800,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 43100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18100,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 13400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -11600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 40300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 15300,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120204,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 38900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 13900,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 12400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -12600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 40300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 15300,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 8400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120204,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 34700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 9700,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 21700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 6300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -18700,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 37300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 12300,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120204,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 43500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18500,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -24300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 39100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 14100,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120204,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 9400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -15600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 36900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 11900,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 37300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 12300,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120205,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 37200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 12200,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 14100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -10900,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 38600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 13600,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 10100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14900,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120205,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 22700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -2300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 21700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 6600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -18400,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 49000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 24000,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120205,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 10900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -14100,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 8600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 63200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 38200,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 17300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -7700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120205,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 12700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 29400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 41200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16200,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120206,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 29500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4500,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 40900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 15900,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 12800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120206,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 13700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 29000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4000,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 18900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6100,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 38400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 13400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120206,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 18500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -6500,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 7600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -17400,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 57400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 32400,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8500,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120206,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 12000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -13000,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 59800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 34800,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -8500,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 11700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -13300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120207,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 61200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 36200,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 12600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12400,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 13100,
+          "engine_rank": 2,
+          "rank": 2.5,
+          "score_delta": -11900,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13100,
+          "engine_rank": 3,
+          "rank": 2.5,
+          "score_delta": -11900,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120207,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 17800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 30900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 5900,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -8200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 34500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 9500,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120207,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 31000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6000,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 39400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 14400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 15900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -9100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120207,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11900,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 54400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 29400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 14600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -10400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 17900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -7100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120208,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 56100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 31100,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 12700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12300,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 18000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -7000,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -11800,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120208,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 22700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -2300,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 21700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 19300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -5700,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 36300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 11300,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120208,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 37000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 12000,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -8100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 28200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3200,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 17900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120208,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 40300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 15300,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 14300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 28100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3100,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120209,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 34300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 9300,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 13300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 36100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 11100,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120209,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 12800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12200,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 18100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -6900,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -11700,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 55800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 30800,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120209,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 19700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -5300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 24200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -800,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 33700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 8700,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 22400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2600,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120209,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -7700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 29300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4300,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 18300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 35100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 10100,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120210,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 32400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 14400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 35800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 10800,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120210,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 6800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -18200,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 19800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -5200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 19400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 54000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 29000,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120210,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 18200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -6800,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7700,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 51600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 26600,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 12900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12100,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120210,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 24200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -800,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 22000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -3000,
+          "wins": 2,
+          "deal_ins": 3,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 22100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2900,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 31700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 6700,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120211,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 46600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 21600,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 7900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -17100,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 27500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2500,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 18000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7000,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120211,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 17400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 16800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -8200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 20400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -4600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 45400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 20400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120211,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 19800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 23300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -1700,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 43700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18700,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 13200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11800,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120211,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7400,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 37400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 12400,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 13200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11800,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 31800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6800,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120212,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 43300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18300,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 9000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16000,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 28600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 19100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5900,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120212,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 10700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 31300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6300,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 41300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16300,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120212,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 16800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 18100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -6900,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 63600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 38600,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 1500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -23500,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120212,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 23400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -1600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 31400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6400,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 13300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11700,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 31900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 6900,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120213,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 40000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 15000,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 10100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14900,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 29700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4700,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 20200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4800,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120213,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 31400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6400,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 8200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16800,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 18100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6900,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 42300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 17300,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120213,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 31000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 6000,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 14800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 26100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 1100,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 28100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3100,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12
+        }
+      ]
+    },
+    {
+      "seed": 2026120213,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 12700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -12300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 67000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 42000,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 1500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -23500,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 18800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -6200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120214,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 63700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 38700,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 2600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -22400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 19900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -5100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -11200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120214,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 8200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16800,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 29800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4800,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 20300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4700,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 41700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16700,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120214,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 9500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -15500,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 19100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5900,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 24000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -1000,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 47400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22400,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120214,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 14200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10800,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 30900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 5900,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 27500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2500,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 27400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 2400,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12
+        }
+      ]
+    },
+    {
+      "seed": 2026120215,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 33500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 8500,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 28100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3100,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 23600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -1400,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 14800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 12
+        }
+      ]
+    },
+    {
+      "seed": 2026120215,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": -400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 15900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -9100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 7800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -17200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 76700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 51700,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120215,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 32800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 7800,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 24300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -700,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 12400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12600,
+          "wins": 3,
+          "deal_ins": 3,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 30500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 5500,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120215,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -7600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 31700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 6700,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 28700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3700,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 22200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2800,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120216,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 33100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 8100,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 27700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2700,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 22800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2200,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -8600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120216,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": -200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 15800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -9200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -8500,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 67900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 42900,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120216,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 13000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -12000,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -3700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -28700,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 90000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 65000,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -24300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120216,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 20000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -5000,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 20100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4900,
+          "wins": 4,
+          "deal_ins": 3,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 30400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 5400,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 29500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4500,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120217,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 20100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4900,
+          "wins": 3,
+          "deal_ins": 3,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 32400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 7400,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 28500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3500,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 19000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -6000,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120217,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 28700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3700,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 13800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 40100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 15100,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120217,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 16800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -8200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -4100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -29100,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 83500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 58500,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 3800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -21200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120217,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -2400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27400,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 84800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 59800,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 2000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -23000,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 15600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -9400,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120218,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 80900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 55900,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 3400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -21600,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 16700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -8300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -1000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26000,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120218,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 20500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4500,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 12
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 21200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -3800,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 11400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -13600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 46900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 21900,
+          "wins": 5,
+          "deal_ins": 3,
+          "rounds": 12
+        }
+      ]
+    },
+    {
+      "seed": 2026120218,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 14,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 6600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -18400,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 14
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 14600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -10400,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 14
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 65300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 40300,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 14
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 13500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -11500,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 14
+        }
+      ]
+    },
+    {
+      "seed": 2026120218,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -2800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27800,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 80200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 55200,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 4800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -20200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 17800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -7200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120219,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 80000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 55000,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 3800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -21200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 16800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -8200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25600,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120219,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 31100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6100,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 10900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -14100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 10500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14500,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 47500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22500,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120219,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 20200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -4800,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 13
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 11200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -13800,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 13
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 53500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 28500,
+          "wins": 5,
+          "deal_ins": 2,
+          "rounds": 13
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 15100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -9900,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 13
+        }
+      ]
+    },
+    {
+      "seed": 2026120219,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 14,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -11300,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 14
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 68000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 43000,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 14
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 12600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -12400,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 14
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 5700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -19300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 14
+        }
+      ]
+    },
+    {
+      "seed": 2026120220,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 65400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 40400,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 16900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 17900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -7100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25200,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120220,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 28300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3300,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 10400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 12000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -13000,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 49300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 24300,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10
+        }
+      ]
+    },
+    {
+      "seed": 2026120220,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 8300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 11300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -13700,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 65200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 40200,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 15200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -9800,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 12
+        }
+      ]
+    },
+    {
+      "seed": 2026120220,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 13300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -11700,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 13
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 65200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 40200,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 13
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 14200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -10800,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 13
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 7300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -17700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 13
+        }
+      ]
+    },
+    {
+      "seed": 2026120221,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 82800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 57800,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 8200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -16800,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 13400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -11600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -4400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -29400,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120221,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 4100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -20900,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": -2600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27600,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -2200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -27200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 100700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 75700,
+          "wins": 7,
+          "deal_ins": 0,
+          "rounds": 9
+        }
+      ]
+    },
+    {
+      "seed": 2026120221,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 10400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 50600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 25600,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 22600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -2400,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120221,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 11400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -13600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 64900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 39900,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 15300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -9700,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 12
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 8400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 12
+        }
+      ]
+    },
+    {
+      "seed": 2026120222,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 51900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 26900,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 19300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -5700,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 12
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 11400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -13600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12
+        }
+      ]
+    },
+    {
+      "seed": 2026120222,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 9200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -15800,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 11400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -13600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -3100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -28100,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 82500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 57500,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120222,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": -2100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27100,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -25700,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 97700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 72700,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 5100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -19900,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8
+        }
+      ]
+    },
+    {
+      "seed": 2026120222,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 51900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 26900,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 21300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -3700,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 10400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120223,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 50200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 25200,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 21000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -4000,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": 11400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -13600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 17400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120223,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 7,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 6900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -18100,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 24500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -500,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 7
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25500,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 69100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 44100,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 7
+        }
+      ]
+    },
+    {
+      "seed": 2026120223,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 7,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 11400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -13600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 7
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -2800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27800,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 7
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 82200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 57200,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 7
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": 9200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -15800,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7
+        }
+      ]
+    },
+    {
+      "seed": 2026120223,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 7,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -25700,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 95100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 70100,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 7
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 7700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -17300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": -2100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27100,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7
+        }
+      ]
+    },
+    {
+      "seed": 2026120224,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 6,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-v1",
+          "score": 90600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 65600,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 6
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-v1",
+          "score": 9200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -15800,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 6
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-v1",
+          "score": -600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25600,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 6
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -24200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 6
+        }
+      ]
+    },
+    {
+      "seed": 2026120224,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-v1",
+          "score": 4000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -21000,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 11
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-v1",
+          "score": 10400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -14600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 16400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -8600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-v1",
+          "score": 69200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 44200,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 11
+        }
+      ]
+    },
+    {
+      "seed": 2026120224,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-v1",
+          "score": 8500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -16500,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": 4200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -20800,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-v1",
+          "score": 101300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 76300,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 12
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-v1",
+          "score": -14000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -39000,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 12
+        }
+      ]
+    },
+    {
+      "seed": 2026120224,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "score": -200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-v1",
+          "score": 81600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 56600,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 8
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-v1",
+          "score": 8200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -16800,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 8
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-v1",
+          "score": 10400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -14600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8
+        }
+      ]
+    }
+  ],
+  "data_rights": "Source dataset cards label rights as other; source game-log rights remain unresolved. Checkpoints and source logs are not included in this public report.",
+  "limitations": [
+    "Finite-sample performance at this four-policy table; not a rating or general strength ranking",
+    "100 matches at default settings comprise 25 seed blocks; four rotations within each block are correlated",
+    "Cyclic rotations balance seats and initial dealer but retain each policy's relative opponent order",
+    "Policies alter subsequent trajectories despite identical seed and initial conditions",
+    "Mean midrank is primary; mean engine rank uses the engine's distinct tie-breaking semantics",
+    "Deal-ins count ron claims per round; multiple ron can count several claims on one discard",
+    "Imitation agreement and playing strength measure different outcomes",
+    "No confidence intervals or statistical significance claims are made",
+    "The fixed 80/20 weight blend is an experimental choice, not an optimized mixing ratio",
+    "The report excludes concealed hands, actions, full event logs, private source logs, and identifiers"
+  ]
+}
