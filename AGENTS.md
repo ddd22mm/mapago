@@ -57,3 +57,29 @@ React, Python/FastAPI, RiichiEnv, OpenSkill 등은 후보로만 취급한다. �
 ## Notion 문서
 
 Notion MCP의 `마파고` 프로젝트 문서를 설계 및 진행 상황의 기준으로 사용한다. 기능이나 기술 결정을 바꾸면 관련 문서에 선택 이유와 검토한 대안을 갱신한다. 문서 갱신에 실패했으면 코드 작업만 완료된 것으로 보고한다.
+
+## 이전 작업 인계 기록 (2026-11-05)
+
+아래 인계문은 당시 중단 상태를 보존한 과거 기록이며 현재 작업 재개 지시가 아니다. 이후 학습·모델 검증·100반장 비교는 완료됐고 원본 TAR는 삭제됐다. 현재 구현·실행법은 README.md, 결과는 docs/validation/four-policy-100-hanchan.json과 Notion 단계별 문서를 확인한다. 과거 상태를 근거로 원본을 다시 수집하거나 학습을 재실행하지 않는다.
+
+> 로컬 작혼 옥탁·왕좌탁 MJAI 데이터로 정책을 학습하고 기존 `rule-based-v1`과 비교한다. 재현 가능한 학습 결과와 대국 비교 JSON을 저장하고 관련 테스트를 실행한다. 검증이 끝나면 원본 패보를 제외한 코드·모델·집계 보고서를 커밋하고 `origin/main`에 푸시한다. Notion의 마파고 패보 조사 페이지에도 결과와 한계를 기록한다.
+>
+> 현재 상태:
+> - 데이터는 `.research/majsoul-paipu/`에 2019~2026 옥탁·왕좌탁 16개 TAR, 총 30,755,184,640 bytes로 다운로드 완료되어 있다. `.research/`는 Git ignore 대상이다. 원본 패보나 개인 식별 정보는 커밋하지 않는다.
+> - `mapago_tools/mjsoul_model.py`, `train_mjsoul.py`, `compare_mjsoul.py`, `bots.py`, `tests/test_mjsoul_model.py`가 미커밋 변경으로 있다. `pyproject.toml`/`uv.lock`의 연구 그룹에 `zstandard==0.25.0`, `numpy==2.5.4`가 추가되어 있다.
+> - `python -m unittest tests.test_mjsoul_model -v`는 3개 테스트 모두 통과했다. 이 테스트는 상대 숨은 손패에 대한 입력 불변성, 합법 행동 선택, 합법 화료 선택을 검사한다.
+> - `train_mjsoul.py`는 2019~2024를 학습, 2025를 검증, 2026을 보류 테스트로 분리하고 Jade/Throne 연도별 TAR에서 각각 120대국을 reservoir sampling한다. RiichiEnv 재생이 어긋난 대국은 통째로 제외하도록 했다.
+> - 첫 학습 실행은 재생 불일치에서 중단됐다. 불일치 대국 제외 처리를 보강해 다시 실행했으나 사용자 요청으로 1번째 epoch 중 700/1,440개 학습 표본 시점에서 중단했다. 학습 가중치 체크포인트는 아직 저장되지 않았다. 따라서 학습 모델과 학습/비교 보고서는 아직 없다. 선택 표본은 seed가 고정되어 있으므로 학습 명령을 재실행하면 표본 선정이 재현된다.
+> - 아직 커밋·푸시하지 않았다. 작업 트리의 기존 변경을 확인하고 사용자 작업을 덮어쓰지 않는다.
+>
+> 이어서 실행할 명령:
+>
+> ```powershell
+> .venv\Scripts\python.exe -m mapago_tools.train_mjsoul --per-shard 120 --epochs 4 --report docs/validation/majsoul-training.json
+> .venv\Scripts\python.exe -m mapago_tools.compare_mjsoul --seed-count 16 --output docs/validation/majsoul-model-comparison.json
+> .venv\Scripts\python.exe -m unittest discover -s tests -v
+> ```
+>
+> 학습 정확도는 사람 행동 모방 일치율이며 실력 향상과 동일시하지 않는다. 최종 비교는 동일한 작혼 규칙·반장 모드·시드·좌석 순환으로 `mjsoul-imitation-v1`을 현 정책과 비교하고, 평균 순위·득점·화료율·방총률·표본 수와 상관성 한계를 기록한다. 샤드별 합법 재생 실패율도 보고한다. 낮은 표본 또는 불리한 결과를 숨기거나 난이도/레이팅으로 환산하지 않는다.
+>
+> 데이터셋 카드는 라이선스를 `other`로 표시하며 원천 게임 데이터 권리를 부여하지 않는다고 명시한다. 사용자는 학습·비교·커밋·푸시를 명시적으로 지시했지만, 이 지시는 데이터 권리 확인을 대체하지 않는다. 보고서에 조건을 분명히 적고, 패보 원본·유저명·UUID를 커밋하거나 푸시하지 않는다. 학습·비교 전에 구현을 점검하고, 결과가 재현되며, git diff에 비공개 데이터가 없는 것을 확인한 뒤에만 요청대로 커밋·푸시한다.
