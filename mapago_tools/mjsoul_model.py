@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from riichienv import ActionType, calculate_shanten
@@ -111,8 +112,13 @@ class ImitationBot:
             raise ValueError("Unsupported imitation model")
         self.policy = model["policy"]
         self.weights = model["weights"]
-        if len(self.weights) != 34 or any(len(row) != len(FEATURES) for row in self.weights):
+        if (not isinstance(self.weights, list) or len(self.weights) != 34
+                or any(not isinstance(row, list) or len(row) != len(FEATURES)
+                       for row in self.weights)):
             raise ValueError("Invalid imitation model weight shape")
+        if any(type(weight) not in (int, float) or not -sys.float_info.max <= weight <= sys.float_info.max
+               for row in self.weights for weight in row):
+            raise ValueError("Imitation model weights must be finite numbers")
         self.name = self.policy
         self.last_decision = None
 

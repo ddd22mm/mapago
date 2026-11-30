@@ -59,6 +59,10 @@ def create_bots(configs):
                                     settings["tenhou_weight"])
         elif config["name"] in ("mjsoul-imitation", "tenhou-imitation"):
             bot = ImitationBot(config["settings"]["model_path"])
+            expected_policy = (MJSOUL_POLICY_VERSION if config["name"] == "mjsoul-imitation"
+                               else TENHOU_POLICY_VERSION)
+            if bot.policy != expected_policy or bot.policy != config["version"]:
+                raise ValueError("Checkpoint policy does not match the configured bot policy")
         else:
             bot = LegalBot(config["name"], config["seed"])
         bots.append(bot)

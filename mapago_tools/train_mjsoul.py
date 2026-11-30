@@ -166,9 +166,18 @@ def train(data_dir=DEFAULT_DATA, per_shard=120, epochs=4, seed=20261105,
           model_path=None, report_path=None, source="mjsoul"):
     if source not in ("mjsoul", "tenhou"):
         raise ValueError("source must be mjsoul or tenhou")
+    if type(per_shard) is not int or per_shard < 1 or type(epochs) is not int or epochs < 1:
+        raise ValueError("per-shard and epochs must be positive integers")
     rule = source
     policy = POLICY_VERSION if source == "mjsoul" else TENHOU_POLICY_VERSION
-    model_path = model_path or (MODEL_PATH if source == "mjsoul" else TENHOU_MODEL_PATH)
+    model_path = Path(model_path or (MODEL_PATH if source == "mjsoul" else TENHOU_MODEL_PATH))
+    report_path = Path(report_path) if report_path is not None else None
+    if report_path is not None and model_path.resolve() == report_path.resolve():
+        raise ValueError("Model and report paths must be different")
+    for output in (model_path, report_path):
+        if output is not None and output.exists():
+            raise FileExistsError(f"Output already exists: {output}")
+    data_dir = Path(data_dir)
     start = time.time()
     train_samples, train_archives = sample_members(data_dir, range(2019, 2025), per_shard, seed, source)
     validation_samples, validation_archives = sample_members(data_dir, (2025,), per_shard, seed + 1, source)
@@ -181,12 +190,17 @@ def train(data_dir=DEFAULT_DATA, per_shard=120, epochs=4, seed=20261105,
         random.Random(seed + epoch).shuffle(order)
         stats = process_samples(order, weights, data_dir, training=True, rng=rng, rule=rule,
                                 learning_rate=0.03 / (1.0 + epoch * 0.25))
+        if not stats["decisions"]:
+            raise ValueError(f"Training epoch {epoch + 1} has no usable discard decisions")
         epoch_reports.append(_summary(stats))
         validation = process_samples(validation_samples, weights, data_dir, training=False, rng=rng, rule=rule)
+        if not validation["decisions"]:
+            raise ValueError("Validation split has no usable discard decisions")
         epoch_reports[-1]["validation"] = _summary(validation)
         print(f"epoch {epoch + 1}/{epochs}: {_summary(stats)} validation={_summary(validation)}", flush=True)
     test_stats = process_samples(test_samples, weights, data_dir, training=False, rng=rng, rule=rule)
-    model_path = Path(model_path)
+    if not test_stats["decisions"]:
+        raise ValueError("Held-out test split has no usable discard decisions")
     model_path.parent.mkdir(parents=True, exist_ok=True)
     model = {"policy": policy, "features": list(FEATURES),
              "training": {"source": "Mahjong Soul Jade/Throne MJAI" if source == "mjsoul" else "Tenhou Houou MJAI",
@@ -224,7 +238,6 @@ def train(data_dir=DEFAULT_DATA, per_shard=120, epochs=4, seed=20261105,
                          "Dataset card says other and upstream repository grants no CC BY rights over Tenhou logs; independently confirm terms with the rights holder before redistribution")]
     }
     if report_path:
-        report_path = Path(report_path)
         report_path.parent.mkdir(parents=True, exist_ok=True)
         with report_path.open("x", encoding="utf-8") as stream:
             json.dump(report, stream, ensure_ascii=False, indent=2)
