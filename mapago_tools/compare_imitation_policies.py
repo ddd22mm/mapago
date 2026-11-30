@@ -114,6 +114,8 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.seed_count <= 10000:
         parser.error("seed-count must be 1..10000")
+    if args.output.exists():
+        parser.error(f"Output already exists: {args.output}")
     report = evaluate(args.seed_count, args.first_seed, args.rule)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as stream:
