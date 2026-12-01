@@ -1371,6 +1371,28 @@ select {
 .river .tedashi::after { background: #117da5; width: 16px; border-radius: 1px; }
 .river .latest-discard { outline: 2px solid #ffe4a0; outline-offset: 2px; z-index: 2; box-shadow: 0 0 15px #ffe4a070; }
 .discard-legend { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 10px; }
+#setup-dialog { width: min(880px, 94vw); max-height: 92dvh; overflow-y: auto; padding: 24px; }
+.setup-grid { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 26px; }
+.setup-general label:first-child { margin-top: 0; }
+.setup-general input { width: 100%; padding: 10px; background: #24373c; color: var(--ink); border: 1px solid #4a5d65; border-radius: 5px; }
+#save-preset { margin-top: 8px; width: 100%; padding: 9px; font-size: 11px; }
+.setup-rules { border-left: 1px solid var(--line); padding-left: 24px; }
+.setup-rules h3 { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; font-size: 13px; }
+.setup-rules h3 small { color: var(--muted); font-size: 9px; font-weight: 400; }
+.rule-setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rule-setting-label { font-size: 12px; }
+.rule-setting-label small { display: block; font-size: 9px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
+.segments { display: flex; flex-shrink: 0; gap: 3px; }
+.segments button, .locked-rule button { min-width: 49px; border: 1px solid #435d68; border-radius: 4px; padding: 8px 10px; color: #c0d1d3; background: #203743; font-size: 11px; }
+.segments button.is-selected { color: #272e28; background: #f0cf86; border-color: #f0cf86; box-shadow: inset 0 -2px #bd964e; }
+.locked-rules { margin-top: 16px; font-size: 11px; color: var(--muted); }
+.locked-rules summary { cursor: pointer; }
+.locked-rules p { font-size: 10px; line-height: 1.7; padding: 10px 0; }
+.locked-rule { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; }
+@media (max-width: 700px) {
+  .setup-grid { grid-template-columns: 1fr; gap: 24px; }
+  .setup-rules { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+}
 .legend-tsumogiri { width: 6px; height: 5px; border-radius: 4px; background: #bac8bd; }
 .legend-tedashi { width: 14px; height: 4px; margin-left: 8px; background: #58bfdd; }
 .under-table { min-height: 30px; }

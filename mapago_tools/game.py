@@ -39,12 +39,14 @@ class HumanInput:
 
 
 class GameSession:
-    def __init__(self, rule="mjsoul", policy="random-legal", seed=None, paced=False):
+    def __init__(self, rule="mjsoul", policy="random-legal", seed=None, paced=False,
+                 mode="kyoku", rule_options=None):
         if type(paced) is not bool:
             raise InvalidAction("턴 진행 설정을 확인해 주세요.")
         self.paced = paced
         seed = secrets.randbits(64) if seed is None else seed
-        config = make_config(seed=seed, mode="kyoku", rule=rule, names=[policy] * 4)
+        config = make_config(seed=seed, mode=mode, rule=rule, names=[policy] * 4,
+                             rule_options=rule_options)
         self.bots = create_bots(config["bots"])
         self.human = HumanInput()
         self.bots[0] = self.human
@@ -59,6 +61,8 @@ class GameSession:
             "config": config, "steps": [],
         }
         self.rule, self.policy = rule, policy
+        self.mode = mode
+        self.rule_options = copy.deepcopy(config.get('rule_options', {}))
         checkpoint, events = self._capture()
         self.archive["initial"] = {"checkpoint": checkpoint, "events": events}
         self._advance_bots()
@@ -142,14 +146,27 @@ class GameSession:
                     "consumed": consumed,
                 })
         state.pop("legal_actions")  # Only send the action choices above.
-        start = next(item["event"] for item in reversed(self.events)
-                     if item["event"]["type"] == "start_kyoku")
+        start_index = next(i for i in range(len(self.events) - 1, -1, -1)
+                           if self.events[i]['event']['type'] == 'start_kyoku')
+        round_events = self.events[start_index:]
+        start = round_events[0]['event']
+        previous_round = None
+        previous_start = next((item['event'] for item in reversed(self.events[:start_index])
+                               if item['event']['type'] == 'start_kyoku'), None)
+        if previous_start is not None:
+            previous_round = {
+                'round': {key: previous_start[key] for key in ('bakaze', 'kyoku', 'honba', 'oya')},
+                'scores': start['scores'],
+                'deltas': [new - old for new, old in zip(start['scores'], previous_start['scores'])],
+                'outcome': next(item['event']['type'] for item in reversed(self.events[:start_index])
+                                if item['event']['type'] in ('hora', 'ryukyoku')),
+            }
         last = self.events[-1]["event"]
         thinking = not done and 0 not in self.engine.active
         drawn_seat = next((seat for seat, obs in self.engine.active.items()
                            if any(int(a.action_type) == int(ActionType.DISCARD)
                                   for a in obs.legal_actions())
-                           and next((item["event"]["type"] for item in reversed(self.events)
+                           and next((item["event"]["type"] for item in reversed(round_events)
                                      if item["event"].get("actor") == seat
                                      and item["event"]["type"] in
                                      ("tsumo", "dahai", "chi", "pon", "ankan", "kakan", "daiminkan")), None)
@@ -159,14 +176,17 @@ class GameSession:
             "status": "finished" if done else "thinking" if thinking else "waiting",
             "thinking_seat": next(iter(self.engine.active), None) if thinking else None,
             "drawn_seat": drawn_seat,
-            "discard_kinds": [[item["event"].get("tsumogiri", False) for item in self.events
+            "discard_kinds": [[item["event"].get("tsumogiri", False) for item in round_events
                                if item["event"]["type"] == "dahai" and item["event"]["actor"] == seat]
                               for seat in range(4)],
             "viewer": 0, "rule": self.rule, "bot_policy": self.policy,
+            "mode": self.mode, "rule_options": copy.deepcopy(self.rule_options),
             "state": state, "actions": actions,
-            "round": {key: start[key] for key in ("bakaze", "kyoku", "honba", "oya")},
+            "round": {**{key: start[key] for key in ("bakaze", "kyoku", "honba", "oya")},
+                      'seq': round_events[0]['seq']},
+            'previous_round': copy.deepcopy(previous_round),
             "remaining": max(0, len(self.engine.env.wall) - 14),
-            "events": copy.deepcopy(self.events[-80:]),
+            "events": copy.deepcopy(round_events[-80:]),
             "last_event": copy.deepcopy(last),
             "result": copy.deepcopy(self.archive.get("result")),
         }
@@ -177,7 +197,8 @@ class GameSession:
         return {
             "schema": "mapago.seat-replay.v1", "viewer": 0,
             "engine": copy.deepcopy(self.archive["engine"]),
-            "mode": "kyoku", "rule": self.rule,
+            "mode": self.mode, "rule": self.rule,
+            "rule_options": copy.deepcopy(self.rule_options),
             "result": copy.deepcopy(self.archive["result"]),
             "frames": copy.deepcopy(self.frames),
         }

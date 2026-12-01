@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-01",
+  "python_tests": {"count": 60, "seconds": 193.099, "passed": true},
+  "browser": {
+    "engine": "installed Chrome via existing Playwright runtime",
+    "viewport": [1366, 768],
+    "real_ai_delay_ms": {"east": 1519, "hanchan": 1501},
+    "subsequent_waits": "virtual browser clock; real engine, API, and rendering",
+    "rule_switches": 9,
+    "locked_settings": 6,
+    "preset_persistence_after_reload": true,
+    "custom_option_applied": {"preset": "tenhou", "sanchaho_is_draw": false},
+    "east": {"rounds_seen": ["E1", "E2", "E3", "E4", "S1", "S2", "S3", "S4"], "round_dialogs": 7, "completed": true},
+    "hanchan": {"rounds_seen": ["E1", "E2", "E3", "E4", "S1", "S2", "S3", "S4", "W1", "W2", "W3"], "round_dialogs": 11, "completed": true},
+    "page_errors": []
+  },
+  "independent_review": "no blocking defects found; read-only review",
+  "remaining": ["unsupported engine rule expansion", "all special calls and wins in browser", "narrow viewport review", "complete keyboard and download browser coverage"]
+}

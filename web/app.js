@@ -4,8 +4,14 @@ let game = null,
   selected = null,
   busy = false,
   resultShown = false,
-  aiTimer = null;
-const AI_DELAY_MS = 2500;
+  aiTimer = null,
+  lastRoundSeq = null,
+  ruleCatalog = null,
+  baseRule = "mjsoul",
+  pendingRules = {};
+const AI_DELAY_MS = 1500;
+const modeNames = { east: "동풍전", hanchan: "반장전", kyoku: "한 국 연습" };
+const roundName = (r) => `${{ E: "동", S: "남", W: "서", N: "북" }[r.bakaze]}${r.kyoku}국`;
 const winds = ["東", "南", "西", "北"],
   names = ["나", "AI 1", "AI 2", "AI 3"];
 const labels = {
@@ -203,7 +209,7 @@ function renderActions() {
   actions.replaceChildren();
   if (!game) return;
   if (game.status === "thinking") {
-    $("selected-label").textContent = "AI가 생각하고 있습니다 · 타패까지 약 2.5초";
+    $("selected-label").textContent = "AI가 생각하고 있습니다 · 타패까지 약 1.5초";
     return;
   }
   if (game.status === "finished") {
@@ -246,7 +252,7 @@ function eventText(e) {
   return e.type === "dahai"
     ? `${who} · ${tileName(e.pai)} ${e.tsumogiri ? "쯔모기리" : "테다시"}`
     : e.type === "start_kyoku"
-      ? "동1국 · 패를 받았습니다"
+      ? `${roundName(e)} · ${e.honba}본장 시작`
       : e.type === "reach"
         ? `${who} · 리치 선언`
         : e.type === "reach_accepted"
@@ -262,7 +268,7 @@ function eventText(e) {
                   kakan: `${who} · 가깡`,
                   daiminkan: `${who} · 대명깡`,
                   dora: "새 도라 표시패",
-                  end_game: "한 국을 마쳤습니다",
+                  end_game: "대국을 마쳤습니다",
                 }[e.type];
 }
 function render() {
@@ -273,14 +279,14 @@ function render() {
     discards = game.actions.filter((a) => a.kind === 0);
   $("table-empty").hidden = true;
   $("notice").hidden = true;
-  $("round-label").textContent =
-    `${{ E: "동", S: "남", W: "서", N: "북" }[game.round.bakaze]}${game.round.kyoku}국`;
+  $("round-label").textContent = roundName(game.round);
+  $("mode-badge").textContent = modeNames[game.mode] || "한 국 연습";
   $("center-round").textContent =
-    `${game.round.bakaze === "E" ? "東" : "南"}${numbers[game.round.kyoku]}局`;
+    `${{ E: "東", S: "南", W: "西", N: "北" }[game.round.bakaze]}${numbers[game.round.kyoku]}局`;
   $("rule-label").textContent =
-    game.rule === "tenhou" ? "천봉 프리셋" : "작혼 프리셋";
+    `${game.rule === "tenhou" ? "천봉" : "작혼"}${Object.keys(game.rule_options || {}).length ? " · 사용자 설정" : " 프리셋"}`;
   const thinking = game.status === "thinking";
-  $("status-label").textContent = done ? "한 국 종료" : thinking
+  $("status-label").textContent = done ? "대국 종료" : thinking
     ? `${names[game.thinking_seat]} · 패를 고르는 중` : "내 차례";
   $("table").classList.toggle("ai-turn", thinking);
   $("turn-label").textContent = done ? "대국 종료" : thinking
@@ -290,7 +296,7 @@ function render() {
   $("remaining").textContent = game.remaining;
   $("honba").textContent = `${s.honba} 본장`;
   $("sticks").textContent = `공탁 ${s.riichi_sticks}`;
-  $("hand-title").textContent = done ? "한 국 종료" : "나의 손패";
+  $("hand-title").textContent = done ? "대국 종료" : "나의 손패";
   $("hand-hint").textContent = done
     ? "수고하셨습니다."
     : thinking ? "상대의 타패를 확인하세요."
@@ -338,10 +344,12 @@ function render() {
       : $(`backs-${seat}`).closest(".opponent");
     playerNode.classList.toggle("active-turn", !done &&
       (thinking ? game.thinking_seat === seat : seat === 0));
+    const seatWind = winds[(seat - game.round.oya + 4) % 4];
+    playerNode.querySelector(".wind").textContent = seatWind;
     const score = s.scores[seat].toLocaleString("ko-KR"),
       row = el("div", `score-row ${seat === 0 ? "mine" : ""}`);
     row.append(
-      el("span", "score-wind", winds[seat]),
+      el("span", "score-wind", seatWind),
       el("span", "", names[seat]),
     );
     if (seat === 0) row.append(el("small", "", "나"));
@@ -382,6 +390,7 @@ function render() {
       (seat === 0 ? $("own-melds") : $(`melds-${seat}`)).append(group);
     }
   }
+  document.querySelector(".dealer-badge").hidden = game.round.oya !== 0;
   $("policy-label").textContent =
     game.bot_policy === "rule-based"
       ? "규칙 기반 샹텐·유효패 봇"
@@ -399,13 +408,16 @@ function render() {
   }
   renderActions();
   $("announcer").textContent = done
-    ? "한 국이 끝났습니다."
+    ? "대국이 끝났습니다."
     : thinking ? `${names[game.thinking_seat]} 차례입니다.`
     : `당신의 차례입니다. ${discards.length ? "버릴 패를 선택해 주세요." : "가능한 행동을 선택해 주세요."}`;
   if (done && !resultShown) {
     resultShown = true;
     showResult();
   }
+  if (!done && lastRoundSeq !== null && lastRoundSeq !== game.round.seq && game.previous_round)
+    showRoundResult();
+  lastRoundSeq = game.round.seq;
   scheduleAi();
 }
 
@@ -414,7 +426,7 @@ function cancelAi() {
   aiTimer = null;
 }
 function scheduleAi() {
-  if (game?.status !== "thinking" || busy || aiTimer !== null) return;
+  if (game?.status !== "thinking" || busy || aiTimer !== null || document.querySelector("dialog[open]")) return;
   const revision = game.revision;
   aiTimer = setTimeout(async () => {
     aiTimer = null;
@@ -436,16 +448,10 @@ function scheduleAi() {
   }, AI_DELAY_MS);
 }
 function showResult() {
-  const r = game.result,
-    e = [...game.events]
-      .reverse()
-      .find((x) => ["hora", "ryukyoku"].includes(x.event.type))?.event;
-  $("result-title").textContent =
-    e?.type === "hora"
-      ? `${names[e.actor]}의 ${e.actor === e.target ? "쯔모" : "론"} 화료`
-      : "유국으로 한 국을 마쳤어요.";
+  const r = game.result;
+  $("result-title").textContent = `${modeNames[game.mode] || "대국"} 종료`;
   $("result-description").textContent =
-    "한 국 연습이 끝났습니다. 점수 변화와 나의 대국 기록을 확인하세요.";
+    `${roundName(game.round)} ${game.state.honba}본장에서 종료했습니다. 최종 점수와 전체 대국 기록을 확인하세요.`;
   $("result-scores").replaceChildren();
   for (let i = 0; i < 4; i++) {
     const card = el("div", `result-score ${i === 0 ? "mine" : ""}`);
@@ -506,17 +512,111 @@ async function recover() {
     if (recovered) render();
   }
 }
-function setup() {
+function showRoundResult() {
+  cancelAi();
+  const previous = game.previous_round;
+  $("round-result-title").textContent = `${roundName(previous.round)} · ${previous.outcome === "hora" ? "화료" : "유국"}`;
+  $("round-result-description").textContent = `${previous.round.honba}본장 결과입니다. 다음은 ${roundName(game.round)} ${game.state.honba}본장입니다.`;
+  $("round-result-scores").replaceChildren(...previous.scores.map((score, seat) => {
+    const card = el("div", `result-score ${seat === 0 ? "mine" : ""}`);
+    const delta = previous.deltas[seat];
+    card.append(el("span", "", names[seat]), el("strong", "", score.toLocaleString("ko-KR")),
+      el("small", "", `${delta >= 0 ? "+" : ""}${delta.toLocaleString("ko-KR")}점`));
+    return card;
+  }));
+  $("continue-round").textContent = `${roundName(game.round)} 계속 →`;
+  $("round-dialog").showModal();
+}
+function savedPresets() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("mapago.rule-presets.v1") || "[]");
+    return Array.isArray(saved) ? saved.filter(p => typeof p?.name === "string" && p.name.length <= 30 &&
+      ruleCatalog.presets[p.base] && p.options && typeof p.options === "object" &&
+      Object.entries(p.options).every(([k, v]) => k in ruleCatalog.presets[p.base] && typeof v === "boolean")).slice(0, 12) : [];
+  } catch { return []; }
+}
+function fillPresetChoices(selectedValue = "mjsoul") {
+  $("rule").replaceChildren(new Option("작혼 프리셋", "mjsoul"), new Option("천봉 프리셋", "tenhou"),
+    ...savedPresets().map((p, i) => new Option(`사용자 · ${p.name}`, `saved:${i}`)));
+  $("rule").value = selectedValue;
+}
+function selectPreset() {
+  const value = $("rule").value;
+  const saved = value.startsWith("saved:") ? savedPresets()[Number(value.slice(6))] : null;
+  baseRule = saved?.base || (value === "tenhou" ? "tenhou" : "mjsoul");
+  pendingRules = { ...ruleCatalog.presets[baseRule], ...(saved?.options || {}) };
+  if (saved) $("preset-name").value = saved.name;
+  $("preset-note").textContent = saved ? `${saved.name} 불러옴` : "기본 프리셋을 기준으로 수정할 수 있습니다.";
+  renderRuleOptions();
+}
+function ruleOverrides() {
+  return Object.fromEntries(Object.entries(pendingRules).filter(([key, value]) => value !== ruleCatalog.presets[baseRule][key]));
+}
+function renderRuleOptions() {
+  $("rule-options").replaceChildren(...ruleCatalog.options.map(option => {
+    const row = el("div", "rule-setting");
+    const label = el("div", "rule-setting-label", option.label);
+    label.append(el("small", "", option.description));
+    const controls = el("div", "segments");
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", option.label);
+    for (const value of [false, true]) {
+      const button = el("button", pendingRules[option.key] === value ? "is-selected" : "", value ? "ON" : "OFF");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(pendingRules[option.key] === value));
+      button.onclick = () => {
+        pendingRules[option.key] = value;
+        for (const child of controls.children) {
+          const selectedValue = (child.textContent === "ON") === value;
+          child.classList.toggle("is-selected", selectedValue);
+          child.setAttribute("aria-pressed", String(selectedValue));
+        }
+        $("preset-note").textContent = "사용자 설정 · 저장하거나 바로 대국을 시작할 수 있습니다.";
+      };
+      controls.append(button);
+    }
+    row.append(label, controls);
+    return row;
+  }));
+}
+async function setup() {
   if (busy) return;
   cancelAi();
-  $("result-dialog").close();
-  $("setup-dialog").showModal();
+  setBusy(true);
+  try {
+    if (!ruleCatalog) {
+      ruleCatalog = await request("/api/rules");
+      fillPresetChoices();
+      selectPreset();
+    }
+    $("result-dialog").close();
+    $("setup-dialog").showModal();
+  } catch (e) { error(e.message); }
+  finally { setBusy(false); }
 }
+$("rule").onchange = selectPreset;
+$("save-preset").onclick = () => {
+  const name = $("preset-name").value.trim();
+  if (!name) { $("preset-note").textContent = "프리셋 이름을 입력하세요."; return; }
+  const saved = savedPresets();
+  const index = saved.findIndex(p => p.name === name);
+  if (index === -1 && saved.length >= 12) { $("preset-note").textContent = "최대 12개까지 저장할 수 있습니다. 기존 이름으로 덮어쓸 수 있습니다."; return; }
+  const preset = { name, base: baseRule, options: ruleOverrides() };
+  const target = index === -1 ? saved.length : index;
+  saved[target] = preset;
+  try {
+    localStorage.setItem("mapago.rule-presets.v1", JSON.stringify(saved));
+    fillPresetChoices(`saved:${target}`);
+    $("preset-note").textContent = `${name} 저장 완료 · 이 브라우저에서 다시 선택할 수 있습니다.`;
+  } catch { $("preset-note").textContent = "브라우저 저장 공간에 접근할 수 없습니다. 현재 설정으로 대국은 가능합니다."; }
+};
 $("new-game").onclick = setup;
 $("start-table").onclick = setup;
 $("play-again").onclick = setup;
 $("cancel-setup").onclick = () => $("setup-dialog").close();
 $("setup-dialog").addEventListener("close", () => scheduleAi());
+$("continue-round").onclick = () => $("round-dialog").close();
+$("round-dialog").addEventListener("close", () => scheduleAi());
 $("close-result").onclick = () => $("result-dialog").close();
 $("retry").onclick = recover;
 $("setup-form").onsubmit = async (e) => {
@@ -525,11 +625,14 @@ $("setup-form").onsubmit = async (e) => {
   setBusy(true);
   try {
     game = await request("/api/game", {
-      rule: $("rule").value,
+      rule: baseRule,
+      mode: $("mode").value,
+      rule_options: ruleOverrides(),
       policy: $("policy").value,
       paced: true,
     });
     resultShown = false;
+    lastRoundSeq = null;
     selected = null;
     $("setup-dialog").close();
     setBusy(false);
@@ -549,7 +652,7 @@ $("download").onclick = async () => {
     );
     const a = el("a", "");
     a.href = url;
-    a.download = "mapago-my-hand.json";
+    a.download = "mapago-my-match.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   } catch (e) {

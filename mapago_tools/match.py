@@ -16,6 +16,7 @@ from riichienv import GameType, RiichiEnv
 
 from mapago_tools.bots import bot_configs, create_bots
 from mapago_tools.engine_probe import RULE_PRESETS, check_observation
+from mapago_tools.rules import build_rule, validate_options
 
 SCHEMA = "mapago.match.v1"
 MODES = {
@@ -69,11 +70,14 @@ def visible_event(event, viewer):
     return result
 
 
-def make_config(seed=42, mode="east", rule="mjsoul", names=None, dealer=0):
+def make_config(seed=42, mode="east", rule="mjsoul", names=None, dealer=0, rule_options=None):
     config = {
         "seed": seed, "mode": mode, "rule": rule, "dealer": dealer,
         "bots": bot_configs(["random-legal"] * 4 if names is None else names, seed),
     }
+    if rule_options is not None:
+        validate_options(rule_options)
+        config['rule_options'] = copy.deepcopy(rule_options)
     validate_config(config)
     return config
 
@@ -81,8 +85,9 @@ def make_config(seed=42, mode="east", rule="mjsoul", names=None, dealer=0):
 def validate_config(config):
     if type(config["seed"]) is not int or not 0 <= config["seed"] < 2**64:
         raise ValueError("seed must be an unsigned 64-bit integer")
-    if config["mode"] not in MODES or config["rule"] not in RULE_PRESETS:
+    if type(config["mode"]) is not str or type(config["rule"]) is not str or config["mode"] not in MODES or config["rule"] not in RULE_PRESETS:
         raise ValueError("Unknown game mode or rule preset")
+    validate_options(config.get('rule_options', {}))
     if type(config["dealer"]) is not int or config["dealer"] not in range(4):
         raise ValueError("Invalid dealer")
     bots = config["bots"]
@@ -97,7 +102,7 @@ class MatchEngine:
         validate_config(config)
         self.env = RiichiEnv(
             seed=config["seed"], game_mode=MODES[config["mode"]],
-            rule=RULE_PRESETS[config["rule"]](),
+            rule=build_rule(config["rule"], config.get('rule_options')),
         )
         self.active = self.env.reset(oya=config["dealer"], honba=0)
         self.event_cursor = 0

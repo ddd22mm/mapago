@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from mapago_tools.game import GameSession, InvalidAction, StaleAction
+from mapago_tools.rules import rule_catalog
 
 WEB_ROOT = Path(__file__).resolve().parent.parent / "web"
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
@@ -72,6 +73,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.path in ASSETS:
                 filename, mime = ASSETS[self.path]
                 self.respond(200, (WEB_ROOT / filename).read_bytes(), mime)
+            elif self.path == '/api/rules':
+                self.respond(200, rule_catalog())
             elif self.path in ("/api/game", "/api/replay"):
                 with self.server.lock:
                     game = self.session()
@@ -100,10 +103,11 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("잘못된 요청입니다.")
             with self.server.lock:
                 if self.path == "/api/game":
-                    if set(data) - {"rule", "policy", "paced"}:
+                    if set(data) - {"rule", "policy", "paced", "mode", "rule_options"}:
                         raise ValueError("지원하지 않는 대국 설정입니다.")
                     game = GameSession(data.get("rule", "mjsoul"), data.get("policy", "random-legal"),
-                                       paced=data.get("paced", False))
+                                       paced=data.get("paced", False), mode=data.get('mode', 'kyoku'),
+                                       rule_options=data.get('rule_options'))
                     now = time.monotonic()
                     self.server.sessions = {key: entry for key, entry in self.server.sessions.items()
                                             if now - entry[0] <= 14400}

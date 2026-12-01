@@ -154,6 +154,26 @@ class GameTests(unittest.TestCase):
 
 
 class HttpGameTests(unittest.TestCase):
+    def test_custom_rules_catalog_and_match_mode_validation(self):
+        status, _, data = self.request('GET', '/api/rules')
+        self.assertEqual(status, 200)
+        catalog = json.loads(data)
+        self.assertEqual(set(catalog['presets']), {'mjsoul', 'tenhou'})
+        self.assertTrue(catalog['presets']['tenhou']['sanchaho_is_draw'])
+        self.assertFalse(catalog['presets']['mjsoul']['sanchaho_is_draw'])
+        status, _, data = self.request('POST', '/api/game', {
+            'mode': 'hanchan', 'paced': True, 'rule': 'tenhou',
+            'rule_options': {'is_daisuushii_double': True},
+        })
+        self.assertEqual(status, 201)
+        state = json.loads(data)
+        self.assertEqual(state['mode'], 'hanchan')
+        self.assertTrue(state['rule_options']['is_daisuushii_double'])
+        for body in ({'mode': []}, {'mode': 'invalid'}, {'rule_options': {'tobi': True}},
+                     {'rule_options': {'kuikae_forbidden': 1}}, {'rule_options': []}):
+            status, _, _ = self.request('POST', '/api/game', body)
+            self.assertEqual(status, 400, body)
+
     def test_paced_advance_requires_current_revision_and_valid_session(self):
         status, headers, data = self.request('POST', '/api/game', {'paced': True})
         self.assertEqual(status, 201)

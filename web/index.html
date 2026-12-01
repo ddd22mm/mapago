@@ -158,7 +158,7 @@
           <section class="side-card">
             <div class="card-title">
               <h2>플레이어</h2>
-              <span class="small-tag">동1국</span>
+              <span class="small-tag" id="mode-badge">동풍전</span>
             </div>
             <div class="score-list" id="score-list"></div>
             <div class="policy-note">
@@ -195,12 +195,18 @@
     </main>
     <dialog id="setup-dialog" aria-labelledby="setup-title">
       <form id="setup-form">
-        <p class="eyebrow">A NEW HAND</p>
-        <h2 id="setup-title">새로운 한 국</h2>
+        <p class="eyebrow">MATCH SETTINGS</p>
+        <h2 id="setup-title">대국 설정</h2>
         <p class="dialog-description">
-          동1국, 친으로 시작합니다.<br />지금 진행 중인 대국은 새 대국으로
-          바뀝니다.
+          동1국부터 시작합니다. 새 대국을 시작하면 진행 중인 대국은 교체됩니다.
         </p>
+        <div class="setup-grid"><div class="setup-general">
+        <label for="mode">대국 길이</label><select id="mode">
+          <option value="east">동풍전 · 동1~4국</option>
+          <option value="hanchan">반장전 · 동1~4국 / 남1~4국</option>
+          <option value="kyoku">한 국 연습</option>
+        </select>
+        <p class="form-note">친 연장·연장전·종료 조건은 엔진 규칙을 따릅니다. 오라스에 3만 점 미만이면 연장될 수 있습니다.</p>
         <label for="rule">규칙 프리셋</label
         ><select id="rule">
           <option value="mjsoul">작혼 프리셋</option>
@@ -211,7 +217,24 @@
           <option value="random-legal">랜덤 합법 행동</option>
           <option value="first-legal">첫 번째 합법 행동</option>
         </select>
+        <label for="preset-name">사용자 프리셋 이름</label>
+        <input id="preset-name" maxlength="30" value="나의 규칙" autocomplete="off" />
+        <button type="button" id="save-preset" class="button subtle">현재 규칙 저장</button>
+        <p id="preset-note" class="form-note" role="status">이 브라우저에 저장됩니다.</p>
         <p class="form-note">실력별 AI와 코칭은 준비 중입니다.</p>
+        </div><section class="setup-rules" aria-label="세부 규칙">
+          <h3>세부 규칙 <small>설정은 실제 엔진에 적용됩니다</small></h3>
+          <div id="rule-options"></div>
+          <details class="locked-rules"><summary>변경 미지원 항목</summary>
+            <p>현재 엔진에서는 아래 항목을 설정할 수 없습니다. 엔진 확장 후 지원할 예정입니다.</p>
+            <div class="locked-rule">토비 <button type="button" disabled>변경 미지원</button></div>
+            <div class="locked-rule">로컬역 <button type="button" disabled>변경 미지원</button></div>
+            <div class="locked-rule">적도라 개수 <button type="button" disabled>변경 미지원</button></div>
+            <div class="locked-rule">쿠이탄 <button type="button" disabled>변경 미지원</button></div>
+            <div class="locked-rule">판 묶음 <button type="button" disabled>변경 미지원</button></div>
+            <div class="locked-rule">힌트 표시 <button type="button" disabled>코치 준비 중</button></div>
+          </details>
+        </section></div>
         <div class="dialog-actions">
           <button id="cancel-setup" type="button" class="button subtle">
             취소</button
@@ -221,9 +244,16 @@
         </div>
       </form>
     </dialog>
+    <dialog id="round-dialog" aria-labelledby="round-result-title">
+      <p class="eyebrow">ROUND COMPLETE</p>
+      <h2 id="round-result-title">국 결과</h2>
+      <p id="round-result-description" class="dialog-description"></p>
+      <div id="round-result-scores" class="result-scores"></div>
+      <div class="dialog-actions"><button id="continue-round" class="button primary">다음 국 계속 →</button></div>
+    </dialog>
     <dialog id="result-dialog" aria-labelledby="result-title">
-      <p class="eyebrow">HAND COMPLETE</p>
-      <h2 id="result-title">한 국을 마쳤어요.</h2>
+      <p class="eyebrow">MATCH COMPLETE</p>
+      <h2 id="result-title">대국을 마쳤어요.</h2>
       <p id="result-description" class="dialog-description"></p>
       <div id="result-scores" class="result-scores"></div>
       <div class="dialog-actions">
