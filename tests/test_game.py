@@ -16,6 +16,48 @@ def choose(snapshot):
 
 
 class GameTests(unittest.TestCase):
+    def test_paced_wait_does_not_reveal_unannounced_bot_call_options(self):
+        game = GameSession(seed=0, paced=True)
+        snapshot = game.snapshot()
+        snapshot = game.act(snapshot['revision'], choose(snapshot))
+        self.assertEqual(snapshot['status'], 'thinking')
+        seat = snapshot['thinking_seat']
+        latest = next(item['event'] for item in reversed(snapshot['events'])
+                      if item['event'].get('actor') == seat)
+        self.assertIn(latest['type'], ('tsumo', 'chi', 'pon', 'reach', 'ankan', 'kakan', 'daiminkan'))
+
+    def test_paced_bots_stop_at_each_decision_and_preserve_privacy(self):
+        game = GameSession(seed=42, paced=True)
+        snapshot = game.snapshot()
+        advances = 0
+        while snapshot['status'] != 'finished':
+            self.assert_private(snapshot)
+            if snapshot['status'] == 'thinking':
+                self.assertEqual(snapshot['actions'], [])
+                self.assertIn(snapshot['thinking_seat'], (1, 2, 3))
+                revision = snapshot['revision']
+                discards_before = sum(len(river) for river in snapshot['state']['discards'])
+                with self.assertRaises(InvalidAction):
+                    game.act(revision, 0)
+                snapshot = game.advance(revision)
+                self.assertGreater(snapshot['revision'], revision)
+                self.assertLessEqual(sum(len(river) for river in snapshot['state']['discards'])
+                                     - discards_before, 1)
+                advances += 1
+                with self.assertRaises(StaleAction):
+                    game.advance(revision)
+            else:
+                self.assertTrue(snapshot['actions'])
+                with self.assertRaises(InvalidAction):
+                    game.advance(snapshot['revision'])
+                snapshot = game.act(snapshot['revision'], choose(snapshot))
+            self.assertLess(game.revision, 1000)
+        self.assertGreater(advances, 10)
+        self.assertEqual(replay(game.archive)[0]['scores'], snapshot['result']['scores'])
+        for seat in range(4):
+            self.assertEqual(len(snapshot['discard_kinds'][seat]),
+                             len(snapshot['state']['discards'][seat]))
+
     def assert_private(self, snapshot):
         for hand in snapshot["state"]["hands"][1:]:
             self.assertEqual(hand, [])
@@ -112,6 +154,32 @@ class GameTests(unittest.TestCase):
 
 
 class HttpGameTests(unittest.TestCase):
+    def test_paced_advance_requires_current_revision_and_valid_session(self):
+        status, headers, data = self.request('POST', '/api/game', {'paced': True})
+        self.assertEqual(status, 201)
+        cookie = headers['Set-Cookie'].split(';')[0]
+        state = json.loads(data)
+        status, _, _ = self.request('POST', '/api/advance', {'revision': state['revision']}, cookie)
+        self.assertEqual(status, 400)
+        status, _, data = self.request('POST', '/api/action', {
+            'revision': state['revision'], 'action_id': choose(state),
+        }, cookie)
+        self.assertEqual(status, 200)
+        state = json.loads(data)
+        self.assertEqual(state['status'], 'thinking')
+        revision = state['revision']
+        status, _, data = self.request('POST', '/api/advance', {'revision': revision}, cookie)
+        self.assertEqual(status, 200)
+        self.assertGreater(json.loads(data)['revision'], revision)
+        status, _, _ = self.request('POST', '/api/advance', {'revision': revision}, cookie)
+        self.assertEqual(status, 409)
+        status, _, _ = self.request('POST', '/api/advance', {'revision': True}, cookie)
+        self.assertEqual(status, 409)
+        status, _, _ = self.request('POST', '/api/advance', {'revision': 0})
+        self.assertEqual(status, 404)
+        status, _, _ = self.request('POST', '/api/game', {'paced': 'yes'})
+        self.assertEqual(status, 400)
+
     @classmethod
     def setUpClass(cls):
         cls.server = GameServer(0)

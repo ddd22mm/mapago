@@ -3,7 +3,9 @@ const $ = (id) => document.getElementById(id);
 let game = null,
   selected = null,
   busy = false,
-  resultShown = false;
+  resultShown = false,
+  aiTimer = null;
+const AI_DELAY_MS = 2500;
 const winds = ["東", "南", "西", "北"],
   names = ["나", "AI 1", "AI 2", "AI 3"];
 const labels = {
@@ -200,6 +202,10 @@ function renderActions() {
   const actions = $("actions");
   actions.replaceChildren();
   if (!game) return;
+  if (game.status === "thinking") {
+    $("selected-label").textContent = "AI가 생각하고 있습니다 · 타패까지 약 2.5초";
+    return;
+  }
   if (game.status === "finished") {
     const b = el("button", "button primary", "대국 결과 보기");
     b.onclick = () => $("result-dialog").showModal();
@@ -238,7 +244,7 @@ function renderActions() {
 function eventText(e) {
   const who = names[e.actor] || "";
   return e.type === "dahai"
-    ? `${who} · ${tileName(e.pai)} 타패`
+    ? `${who} · ${tileName(e.pai)} ${e.tsumogiri ? "쯔모기리" : "테다시"}`
     : e.type === "start_kyoku"
       ? "동1국 · 패를 받았습니다"
       : e.type === "reach"
@@ -273,13 +279,21 @@ function render() {
     `${game.round.bakaze === "E" ? "東" : "南"}${numbers[game.round.kyoku]}局`;
   $("rule-label").textContent =
     game.rule === "tenhou" ? "천봉 프리셋" : "작혼 프리셋";
-  $("status-label").textContent = done ? "한 국 종료" : "당신의 차례";
+  const thinking = game.status === "thinking";
+  $("status-label").textContent = done ? "한 국 종료" : thinking
+    ? `${names[game.thinking_seat]} · 패를 고르는 중` : "내 차례";
+  $("table").classList.toggle("ai-turn", thinking);
+  $("turn-label").textContent = done ? "대국 종료" : thinking
+    ? `${names[game.thinking_seat]} 차례` : "내 차례";
+  const lastDiscard = [...game.events].reverse().find(x => x.event.type === "dahai");
+  $("last-discard").textContent = lastDiscard ? eventText(lastDiscard.event) : "첫 타패를 기다립니다";
   $("remaining").textContent = game.remaining;
   $("honba").textContent = `${s.honba} 본장`;
   $("sticks").textContent = `공탁 ${s.riichi_sticks}`;
   $("hand-title").textContent = done ? "한 국 종료" : "나의 손패";
   $("hand-hint").textContent = done
     ? "수고하셨습니다."
+    : thinking ? "상대의 타패를 확인하세요."
     : discards.length
       ? "버릴 패를 선택하세요."
       : "호출 또는 패스를 선택하세요.";
@@ -295,7 +309,7 @@ function render() {
   const ownDraw = [...game.events]
     .reverse()
     .find((item) => item.event.type === "tsumo" && item.event.actor === 0);
-  if (ownDraw && hand.length % 3 === 2 && discards.length) {
+  if (ownDraw && game.drawn_seat === 0 && hand.length % 3 === 2 && discards.length) {
     const candidate = hand.at(-1);
     if (code(candidate) === ownDraw.event.pai) drawn = candidate;
   }
@@ -320,6 +334,10 @@ function render() {
   $("own-melds").replaceChildren();
   $("score-list").replaceChildren();
   for (let seat = 0; seat < 4; seat++) {
+    const playerNode = seat === 0 ? document.querySelector(".self-label")
+      : $(`backs-${seat}`).closest(".opponent");
+    playerNode.classList.toggle("active-turn", !done &&
+      (thinking ? game.thinking_seat === seat : seat === 0));
     const score = s.scores[seat].toLocaleString("ko-KR"),
       row = el("div", `score-row ${seat === 0 ? "mine" : ""}`);
     row.append(
@@ -333,16 +351,29 @@ function render() {
     if (seat === 0) $("self-score").textContent = score;
     else {
       $(`table-score-${seat}`).textContent = score;
-      const count = 13 - s.melds[seat].length * 3;
+      const count = 13 - s.melds[seat].length * 3 + (game.drawn_seat === seat ? 1 : 0);
       $(`backs-${seat}`).replaceChildren(
-        ...Array.from({ length: Math.max(0, count) }, () =>
-          el("span", "back-tile"),
-        ),
+        ...Array.from({ length: Math.max(0, count) }, (_, index) => {
+          const back = el("span", "back-tile");
+          if (game.drawn_seat === seat && index === count - 1) back.classList.add("drawn-back");
+          return back;
+        }),
       );
       $(`melds-${seat}`).replaceChildren();
     }
     $(`river-${seat}`).replaceChildren(
-      ...s.discards[seat].map((id) => tile(code(id))),
+      ...s.discards[seat].map((id, index) => {
+        const t = tile(code(id));
+        const tsumogiri = game.discard_kinds?.[seat]?.[index];
+        if (typeof tsumogiri === "boolean") {
+          t.classList.add(tsumogiri ? "tsumogiri" : "tedashi");
+          t.title += tsumogiri ? " · 쯔모기리" : " · 테다시（手出し）";
+          t.setAttribute("aria-label", t.title);
+        }
+        if (lastDiscard?.event.actor === seat && index === s.discards[seat].length - 1)
+          t.classList.add("latest-discard");
+        return t;
+      }),
     );
     for (const meld of s.melds[seat]) {
       const group = el("div", "");
@@ -369,11 +400,40 @@ function render() {
   renderActions();
   $("announcer").textContent = done
     ? "한 국이 끝났습니다."
+    : thinking ? `${names[game.thinking_seat]} 차례입니다.`
     : `당신의 차례입니다. ${discards.length ? "버릴 패를 선택해 주세요." : "가능한 행동을 선택해 주세요."}`;
   if (done && !resultShown) {
     resultShown = true;
     showResult();
   }
+  scheduleAi();
+}
+
+function cancelAi() {
+  clearTimeout(aiTimer);
+  aiTimer = null;
+}
+function scheduleAi() {
+  if (game?.status !== "thinking" || busy || aiTimer !== null) return;
+  const revision = game.revision;
+  aiTimer = setTimeout(async () => {
+    aiTimer = null;
+    if (busy || game?.revision !== revision || game.status !== "thinking") return;
+    setBusy(true);
+    let message = null;
+    try {
+      game = await request("/api/advance", { revision });
+    } catch (e) {
+      message = e.message;
+      if (e.status === 409) {
+        try { game = await request("/api/game"); } catch {}
+      }
+    } finally {
+      setBusy(false);
+      if (!message) render();
+      else { cancelAi(); error(message); }
+    }
+  }, AI_DELAY_MS);
 }
 function showResult() {
   const r = game.result,
@@ -426,6 +486,8 @@ async function submit(id) {
   }
 }
 async function recover() {
+  if (busy) return;
+  cancelAi();
   setBusy(true);
   let recovered = false;
   try {
@@ -445,6 +507,8 @@ async function recover() {
   }
 }
 function setup() {
+  if (busy) return;
+  cancelAi();
   $("result-dialog").close();
   $("setup-dialog").showModal();
 }
@@ -452,6 +516,7 @@ $("new-game").onclick = setup;
 $("start-table").onclick = setup;
 $("play-again").onclick = setup;
 $("cancel-setup").onclick = () => $("setup-dialog").close();
+$("setup-dialog").addEventListener("close", () => scheduleAi());
 $("close-result").onclick = () => $("result-dialog").close();
 $("retry").onclick = recover;
 $("setup-form").onsubmit = async (e) => {
@@ -462,6 +527,7 @@ $("setup-form").onsubmit = async (e) => {
     game = await request("/api/game", {
       rule: $("rule").value,
       policy: $("policy").value,
+      paced: true,
     });
     resultShown = false;
     selected = null;

@@ -39,7 +39,10 @@ class HumanInput:
 
 
 class GameSession:
-    def __init__(self, rule="mjsoul", policy="random-legal", seed=None):
+    def __init__(self, rule="mjsoul", policy="random-legal", seed=None, paced=False):
+        if type(paced) is not bool:
+            raise InvalidAction("턴 진행 설정을 확인해 주세요.")
+        self.paced = paced
         seed = secrets.randbits(64) if seed is None else seed
         config = make_config(seed=seed, mode="kyoku", rule=rule, names=[policy] * 4)
         self.bots = create_bots(config["bots"])
@@ -80,6 +83,16 @@ class GameSession:
 
     def _advance_bots(self):
         while not self.engine.env.done() and 0 not in self.engine.active:
+            if self.paced and any(
+                # A reaction wait would reveal which hidden hand can call.
+                # Resolve bot-only reactions immediately, including declined calls.
+                any(int(a.action_type) not in (int(ActionType.PASS), int(ActionType.RON),
+                                              int(ActionType.CHI), int(ActionType.PON),
+                                              int(ActionType.DAIMINKAN))
+                    for a in obs.legal_actions())
+                for obs in self.engine.active.values()
+            ):
+                break
             self._step()
         if self.engine.env.done():
             self.archive["result"] = self.engine.result(
@@ -98,6 +111,15 @@ class GameSession:
         if type(action_id) is not int or action_id not in range(len(legal)):
             raise InvalidAction("선택할 수 없는 행동입니다.")
         self.human.index = action_id
+        self._step()
+        self._advance_bots()
+        return self.snapshot()
+
+    def advance(self, revision):
+        if type(revision) is not int or revision != self.revision:
+            raise StaleAction("국면이 바뀌었습니다. 현재 화면을 다시 확인해 주세요.")
+        if not self.paced or self.engine.env.done() or 0 in self.engine.active:
+            raise InvalidAction("지금은 AI 차례가 아닙니다.")
         self._step()
         self._advance_bots()
         return self.snapshot()
@@ -123,8 +145,23 @@ class GameSession:
         start = next(item["event"] for item in reversed(self.events)
                      if item["event"]["type"] == "start_kyoku")
         last = self.events[-1]["event"]
+        thinking = not done and 0 not in self.engine.active
+        drawn_seat = next((seat for seat, obs in self.engine.active.items()
+                           if any(int(a.action_type) == int(ActionType.DISCARD)
+                                  for a in obs.legal_actions())
+                           and next((item["event"]["type"] for item in reversed(self.events)
+                                     if item["event"].get("actor") == seat
+                                     and item["event"]["type"] in
+                                     ("tsumo", "dahai", "chi", "pon", "ankan", "kakan", "daiminkan")), None)
+                           == "tsumo"), None)
         return {
-            "revision": self.revision, "status": "finished" if done else "waiting",
+            "revision": self.revision,
+            "status": "finished" if done else "thinking" if thinking else "waiting",
+            "thinking_seat": next(iter(self.engine.active), None) if thinking else None,
+            "drawn_seat": drawn_seat,
+            "discard_kinds": [[item["event"].get("tsumogiri", False) for item in self.events
+                               if item["event"]["type"] == "dahai" and item["event"]["actor"] == seat]
+                              for seat in range(4)],
             "viewer": 0, "rule": self.rule, "bot_policy": self.policy,
             "state": state, "actions": actions,
             "round": {key: start[key] for key in ("bakaze", "kyoku", "honba", "oya")},

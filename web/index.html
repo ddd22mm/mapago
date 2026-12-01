@@ -15,7 +15,7 @@
     <header class="topbar">
       <a class="brand" href="/" aria-label="마파고 홈"
         ><span class="brand-mark">東</span
-        ><span>마파고<small>나의 마작 연습실</small></span></a
+        ><span>마파고<small>RIICHI MAHJONG</small></span></a
       >
       <div class="nav-label">대국 연습 <span class="nav-dot"></span></div>
       <div class="header-right">
@@ -26,16 +26,6 @@
       </div>
     </header>
     <main>
-      <div class="intro">
-        <div>
-          <p class="eyebrow">RIICHI MAHJONG / PRACTICE</p>
-          <h1>차분하게, 한 수씩.</h1>
-          <p>세 명의 AI와 함께, 나만의 속도로 연습하세요.</p>
-        </div>
-        <div class="session-tags">
-          <span>4인 리치 마작</span><span>한 국 연습</span>
-        </div>
-      </div>
       <div id="notice" class="notice" role="alert" hidden>
         <span id="notice-text"></span
         ><button id="retry" class="button subtle">다시 연결</button>
@@ -109,6 +99,7 @@
               aria-label="나의 버림패"
             ></div>
             <div class="table-center">
+              <span id="turn-label" class="turn-label">대국 준비</span>
               <span id="center-round">東一局</span>
               <div class="wall-count">
                 <strong id="remaining">—</strong><small>남은 패</small>
@@ -159,16 +150,14 @@
             </div>
           </div>
           <div class="under-table">
-            <span
-              ><span class="tiny-mark">✦</span> 서두르지 않아도 괜찮아요. 내
-              차례에는 시간 제한이 없습니다.</span
-            ><span>천천히, 정확하게.</span>
+            <span id="last-discard" role="status">첫 타패를 기다립니다</span>
+            <span class="discard-legend"><i class="legend-tsumogiri"></i>쯔모기리 <i class="legend-tedashi"></i>테다시</span>
           </div>
         </section>
         <aside class="sidebar">
           <section class="side-card">
             <div class="card-title">
-              <h2>이번 대국</h2>
+              <h2>플레이어</h2>
               <span class="small-tag">동1국</span>
             </div>
             <div class="score-list" id="score-list"></div>
@@ -181,7 +170,7 @@
           <section class="side-card timeline-card">
             <div class="card-title">
               <h2>대국 흐름</h2>
-              <span class="muted">최근 행동</span>
+              <span class="muted">쯔모기리 / 테다시</span>
             </div>
             <ol id="timeline" class="timeline">
               <li class="timeline-empty">대국을 시작하면 기록이 쌓여요.</li>
@@ -190,10 +179,10 @@
           <section class="help-card">
             <span class="help-icon">?</span>
             <div>
-              <h2>한 수를 두는 방법</h2>
+              <h2>타패 읽기</h2>
               <p>
-                손패를 골라 <b>타패</b>를 누르세요.<br />치·퐁·리치 등은 가능한
-                순간에 표시돼요.
+                <b>쯔모기리</b>는 방금 뽑은 패를 그대로 버리는 행동입니다.<br />
+                <b>테다시</b>는 손패에 있던 패를 골라 버리는 행동입니다.
               </p>
               <div class="keys">
                 <kbd>←</kbd><kbd>→</kbd> 패 선택 <kbd>D</kbd> 타패
@@ -203,12 +192,6 @@
           </section>
         </aside>
       </div>
-      <footer>
-        <span
-          >MAPAGO <span class="footer-line"></span> 나만의 리치 마작
-          연습실</span
-        ><span>한 국의 경험이, 다음 한 수를 만듭니다.</span>
-      </footer>
     </main>
     <dialog id="setup-dialog" aria-labelledby="setup-title">
       <form id="setup-form">

@@ -50,7 +50,7 @@ p {
   color: var(--muted);
 }
 .topbar {
-  height: 88px;
+  height: 54px;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -87,7 +87,7 @@ p {
   box-shadow: inset 0 -4px #111b20;
 }
 .nav-label {
-  height: 88px;
+  height: 54px;
   display: flex;
   gap: 10px;
   align-items: center;
@@ -154,9 +154,9 @@ p {
   background: #29363d;
 }
 main {
-  max-width: 1536px;
+  max-width: 1920px;
   margin: auto;
-  padding: 32px 4% 0;
+  padding: 12px 16px 0;
 }
 .intro {
   display: flex;
@@ -196,8 +196,8 @@ h1 {
 }
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 292px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 238px;
+  gap: 12px;
 }
 .play-area {
   min-width: 0;
@@ -206,12 +206,12 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 17px 20px;
+  padding: 9px 16px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px 10px 0 0;
   font-size: 12px;
-  min-height: 55px;
+  min-height: 38px;
 }
 .table-bar > div {
   display: flex;
@@ -543,15 +543,15 @@ h1 {
   border: 1px solid var(--line);
   border-top: 0;
   background: #1c272c;
-  padding: 20px 22px 16px;
+  padding: 10px 20px;
   border-radius: 0 0 10px 10px;
-  min-height: 194px;
+  min-height: 165px;
 }
 .hand-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   font-size: 12px;
 }
 .hand-heading > div {
@@ -586,8 +586,8 @@ h1 {
   padding-top: 9px;
 }
 .hand .tile {
-  width: 44px;
-  height: 62px;
+  width: 48px;
+  height: 68px;
   padding: 0 0 8px;
   transition:
     transform 0.13s,
@@ -623,9 +623,9 @@ h1 {
   align-items: center;
   gap: 8px;
   min-height: 42px;
-  margin-top: 17px;
+  margin-top: 8px;
   border-top: 1px solid #314047;
-  padding-top: 13px;
+  padding-top: 7px;
 }
 .selected-label {
   font-size: 11px;
@@ -1348,4 +1348,68 @@ select {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Table-first play layout; seat markers are based only on public turn state. */
+.table-center { top: 50%; transform: translate(-50%, -50%); min-height: 110px; height: 110px; padding: 7px; }
+.table-center > .turn-label { font: 10px "Segoe UI", "Malgun Gothic", sans-serif; letter-spacing: 0; color: var(--green); margin-bottom: 4px; }
+.wall-count strong { font-size: 25px; }
+.round-counters { padding-top: 4px; margin-top: 3px; }
+.hand-panel { padding: 6px 16px; min-height: 0; }
+.hand-heading { margin-bottom: 6px; }
+.hand { min-height: 76px; padding-top: 8px; }
+.own-melds:empty { display: none; }
+.action-row { min-height: 36px; margin-top: 4px; padding-top: 4px; }
+.action-buttons .button { padding-top: 7px; padding-bottom: 7px; }
+.ai-turn .table-center > .turn-label { color: var(--accent); }
+.player-label { padding: 4px 9px; border: 1px solid transparent; border-radius: 6px; }
+.self-label { padding: 4px 10px; border: 1px solid transparent; border-radius: 6px; }
+.active-turn .player-label, .self-label.active-turn { background: #103b32; border-color: #f2d28b; box-shadow: 0 0 18px #eac37335; }
+.active-turn .wind { color: #17382e; background: #f2d28b; }
+.drawn-back { margin-left: 12px; transform: translateY(-3px); box-shadow: 0 3px 0 #766640, 0 0 12px #f0cf8660; }
+.river .tsumogiri::after, .river .tedashi::after { content: ""; position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); width: 6px; height: 4px; border-radius: 3px; background: #657b72; }
+.river .tedashi::after { background: #117da5; width: 16px; border-radius: 1px; }
+.river .latest-discard { outline: 2px solid #ffe4a0; outline-offset: 2px; z-index: 2; box-shadow: 0 0 15px #ffe4a070; }
+.discard-legend { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 10px; }
+.legend-tsumogiri { width: 6px; height: 5px; border-radius: 4px; background: #bac8bd; }
+.legend-tedashi { width: 14px; height: 4px; margin-left: 8px; background: #58bfdd; }
+.under-table { min-height: 30px; }
+.sidebar { gap: 12px; }
+.side-card { padding: 15px; }
+.timeline { max-height: 220px; }
+.hand-panel:has(.own-melds:not(:empty)) { padding-bottom: 12px; }
+@media (min-width: 931px) {
+  .table { height: clamp(502px, calc(100dvh - 266px), 700px); }
+  .table-center { top: 50%; }
+  .river { grid-template-columns: repeat(6, 28px); gap: 3px; }
+  .river .tile, .melds .tile, .dora-box .tile { width: 28px; height: 38px; }
+  .river .tile .man-number, .melds .tile .man-number { font-size: 17px; }
+  .river .tile .man-suit, .melds .tile .man-suit { font-size: 14px; }
+  .river .tile .honor, .melds .tile .honor { font-size: 25px; }
+  .river-2 { top: 72px; }
+  .river-0 { bottom: 52px; }
+  .river-3 { top: 50%; left: 24%; transform: translate(-50%, -50%) rotate(90deg); transform-origin: center; }
+  .river-1 { top: 50%; right: 24%; transform: translate(50%, -50%) rotate(-90deg); transform-origin: center; }
+  .opponent.left { left: 42px; top: 50%; transform: translate(-50%, -50%) rotate(90deg); }
+  .opponent.right { right: 42px; top: 50%; transform: translate(50%, -50%) rotate(-90deg); }
+  .opponent.opposite { top: 5px; gap: 5px; }
+  .opponent.opposite .player-label { padding: 2px 9px; }
+  .back-tile { width: 18px; height: 26px; }
+  .hand .tile { width: 48px; height: 68px; }
+}
+@media (min-width: 931px) and (max-width: 1150px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) 210px; gap: 12px; }
+  .hand .tile { width: 40px; height: 62px; }
+  .river-3 { left: 22%; }
+  .river-1 { right: 22%; }
+}
+@media (max-width: 930px) {
+  .table-center { top: 50%; }
+}
+@media (max-width: 600px) {
+  main { padding-top: 12px; }
+  .topbar { height: 54px; }
+  .table-center { min-height: 125px; }
+  .under-table { flex-wrap: wrap; gap: 6px; padding: 8px 0; }
+  .under-table > span:last-child { display: flex; }
 }

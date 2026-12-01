@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01",
+  "scope": "table-first UI and paced AI turns",
+  "python_tests": {"count": 56, "seconds": 120.887, "passed": true},
+  "browser": {
+    "engine": "installed Google Chrome via existing Playwright runtime",
+    "viewport": [1366, 768],
+    "observed_ai_delay_ms": 2504,
+    "discard_count_change_after_one_advance": 1,
+    "actions_bottom_px": 751,
+    "horizontal_overflow": false,
+    "page_errors": [],
+    "checks": ["start", "discard", "active AI", "separated hidden draw", "discard type markers", "pause during setup", "resume", "reload"]
+  },
+  "privacy_regression": "bot-only call/pass reactions resolve without exposing unannounced call opportunities",
+  "remaining": ["full-hand browser completion", "all call and win variants in browser", "download and keyboard browser coverage", "narrow screen visual checks"]
+}

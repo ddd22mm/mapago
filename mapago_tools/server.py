@@ -89,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(403, {"error": "이 대국 화면에서 요청해 주세요."})
             return
         try:
-            if self.path not in ("/api/game", "/api/action"):
+            if self.path not in ("/api/game", "/api/action", "/api/advance"):
                 self.respond(404, {"error": "찾을 수 없는 경로입니다."})
                 return
             length = int(self.headers.get("Content-Length", "0"))
@@ -100,9 +100,10 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("잘못된 요청입니다.")
             with self.server.lock:
                 if self.path == "/api/game":
-                    if set(data) - {"rule", "policy"}:
+                    if set(data) - {"rule", "policy", "paced"}:
                         raise ValueError("지원하지 않는 대국 설정입니다.")
-                    game = GameSession(data.get("rule", "mjsoul"), data.get("policy", "random-legal"))
+                    game = GameSession(data.get("rule", "mjsoul"), data.get("policy", "random-legal"),
+                                       paced=data.get("paced", False))
                     now = time.monotonic()
                     self.server.sessions = {key: entry for key, entry in self.server.sessions.items()
                                             if now - entry[0] <= 14400}
@@ -113,6 +114,10 @@ class Handler(BaseHTTPRequestHandler):
                     token = secrets.token_urlsafe(32)
                     self.server.sessions[token] = (now, game)
                     self.respond(201, game.snapshot(), cookie=token)
+                elif self.path == "/api/advance":
+                    if set(data) != {"revision"}:
+                        raise ValueError("국면 번호를 확인해 주세요.")
+                    self.respond(200, self.session().advance(data["revision"]))
                 else:
                     if set(data) != {"revision", "action_id"}:
                         raise ValueError("행동과 국면 번호를 확인해 주세요.")
