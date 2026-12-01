@@ -38,6 +38,32 @@ class HumanInput:
         return index
 
 
+def riichi_display(events):
+    """Use the full current-round public ledger, including called-away tiles."""
+    indices, counts = [None] * 4, [0] * 4
+    declared, confirmed = [False] * 4, [False] * 4
+    called = [[] for _ in range(4)]
+    for item in events:
+        event = item['event']
+        kind, seat = event['type'], event.get('actor')
+        if kind == 'reach':
+            declared[seat] = True
+        elif kind == 'dahai':
+            if declared[seat] and indices[seat] is None:
+                indices[seat] = counts[seat]
+            counts[seat] += 1
+        elif kind == 'reach_accepted':
+            confirmed[seat] = True
+        elif kind in ('chi', 'pon', 'daiminkan'):
+            target = event['target']
+            index = counts[target] - 1
+            called[target].append(index)
+            if indices[target] == index:
+                indices[target] = None
+    return {'riichi_discard_indices': indices, 'riichi_confirmed': confirmed,
+            'called_discard_indices': called}
+
+
 class GameSession:
     def __init__(self, rule="mjsoul", policy="random-legal", seed=None, paced=False,
                  mode="kyoku", rule_options=None):
@@ -172,10 +198,14 @@ class GameSession:
                                      ("tsumo", "dahai", "chi", "pon", "ankan", "kakan", "daiminkan")), None)
                            == "tsumo"), None)
         return {
+            **riichi_display(round_events),
             "revision": self.revision,
             "status": "finished" if done else "thinking" if thinking else "waiting",
             "thinking_seat": next(iter(self.engine.active), None) if thinking else None,
             "drawn_seat": drawn_seat,
+            # Tile counts are public; tile identities remain masked in state.hands.
+            # A call also creates a discard turn, without a new draw event.
+            "hand_counts": [len(hand) for hand in self.engine.env.hands],
             "discard_kinds": [[item["event"].get("tsumogiri", False) for item in round_events
                                if item["event"]["type"] == "dahai" and item["event"]["actor"] == seat]
                               for seat in range(4)],

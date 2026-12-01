@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "engine": "riichienv==0.4.11",
+  "independent_reference": "mahjong==2.1.0",
+  "tests": {"count": 67, "seconds": 118.540, "passed": true},
+  "confirmed_fix": {
+    "issue": "one hidden tile omitted in the UI after chi or pon, before discard",
+    "reproduction": {"seed": 0, "revision": 4, "seat": 3, "shown_before": 10, "expected": 11},
+    "observations_in_20_seeds": {"chi": 80, "pon": 26},
+    "browser_regressions": [
+      {"kind": "chi", "seat": 3, "shown_after": 11},
+      {"kind": "pon", "seat": 1, "shown_after": 11}
+    ],
+    "browser_viewport": [1366, 768],
+    "browser_page_errors": [],
+    "masked_opponent_tile_ids": true
+  },
+  "audit": {
+    "win_comparison_conditions": 20,
+    "win_comparison_differences": 0,
+    "engine_win_action_conditions": 16,
+    "non_yakuman_score_comparisons": 12,
+    "score_differences": 0,
+    "generated_closed_hands_plus_mutations": 200,
+    "legal_action_invariant_hands": 40,
+    "fixed_count_and_display_invariant_hands": 100,
+    "full_rules_certification": false
+  },
+  "original_334_report": {"reproduced": false, "exact_hand_and_action": "not provided", "resolved": false},
+  "model_weights_or_features_changed": false
+}

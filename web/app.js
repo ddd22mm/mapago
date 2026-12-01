@@ -353,13 +353,15 @@ function render() {
       el("span", "", names[seat]),
     );
     if (seat === 0) row.append(el("small", "", "나"));
-    if (s.riichi_declared[seat]) row.append(el("small", "", "리치"));
+    if (game.riichi_confirmed[seat]) row.append(el("small", "", "리치"));
+    $(`riichi-stick-${seat}`).hidden = !game.riichi_confirmed[seat] ||
+      s.riichi_sticks === 0 || game.events.some(item => item.event.type === "hora");
     row.append(el("span", "score-number", score));
     $("score-list").append(row);
     if (seat === 0) $("self-score").textContent = score;
     else {
       $(`table-score-${seat}`).textContent = score;
-      const count = 13 - s.melds[seat].length * 3 + (game.drawn_seat === seat ? 1 : 0);
+      const count = game.hand_counts[seat];
       $(`backs-${seat}`).replaceChildren(
         ...Array.from({ length: Math.max(0, count) }, (_, index) => {
           const back = el("span", "back-tile");
@@ -369,8 +371,17 @@ function render() {
       );
       $(`melds-${seat}`).replaceChildren();
     }
-    $(`river-${seat}`).replaceChildren(
-      ...s.discards[seat].map((id, index) => {
+    const river = $(`river-${seat}`);
+    river.replaceChildren();
+    let discardRow = null, shownDiscards = 0;
+    s.discards[seat].forEach((id, index) => {
+        if (game.called_discard_indices[seat].includes(index)) return;
+        if (shownDiscards++ % 6 === 0) {
+          discardRow = el("div", "discard-row");
+          river.append(discardRow);
+        }
+        const sideways = game.riichi_discard_indices[seat] === index;
+        const slot = el("span", `discard-slot${sideways ? " sideways-slot" : ""}`);
         const t = tile(code(id));
         const tsumogiri = game.discard_kinds?.[seat]?.[index];
         if (typeof tsumogiri === "boolean") {
@@ -380,12 +391,17 @@ function render() {
         }
         if (lastDiscard?.event.actor === seat && index === s.discards[seat].length - 1)
           t.classList.add("latest-discard");
-        return t;
-      }),
-    );
+        if (sideways) {
+          t.classList.add("riichi-discard");
+          t.title += " · 리치 선언패";
+          t.setAttribute("aria-label", t.title);
+        }
+        slot.append(t);
+        discardRow.append(slot);
+    });
     for (const meld of s.melds[seat]) {
       const group = el("div", "");
-      group.title = "공개된 후로";
+      group.title = meld.opened ? "공개된 후로" : "암깡 · 문전 유지";
       group.append(...meld.tiles.map((id) => tile(code(id))));
       (seat === 0 ? $("own-melds") : $(`melds-${seat}`)).append(group);
     }

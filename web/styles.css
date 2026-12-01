@@ -1370,6 +1370,26 @@ select {
 .river .tsumogiri::after, .river .tedashi::after { content: ""; position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); width: 6px; height: 4px; border-radius: 3px; background: #657b72; }
 .river .tedashi::after { background: #117da5; width: 16px; border-radius: 1px; }
 .river .latest-discard { outline: 2px solid #ffe4a0; outline-offset: 2px; z-index: 2; box-shadow: 0 0 15px #ffe4a070; }
+.river { display: flex; flex-direction: column; --river-w: 25px; --river-h: 34px; }
+.discard-row { display: flex; align-items: center; gap: 3px; }
+.discard-slot { display: grid; place-items: center; width: var(--river-w); height: var(--river-h); flex-shrink: 0; }
+.sideways-slot { width: var(--river-h); }
+.riichi-discard { transform: rotate(-90deg); }
+.riichi-stick { position: absolute; z-index: 3; display: block; width: 50px; height: 7px; border: 1px solid #c4cec4; border-radius: 2px; background: #fffdf0; box-shadow: 0 2px 2px #072f2b90; }
+.riichi-stick::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #bc4238; left: calc(50% - 2.5px); top: 0; }
+.riichi-stick[hidden] { display: none; }
+.riichi-stick-0 { top: calc(50% + 78px); left: calc(50% + 105px); }
+.riichi-stick-1 { top: calc(50% - 88px); left: calc(50% + 105px); transform: rotate(-90deg); }
+.riichi-stick-2 { top: calc(50% - 88px); right: calc(50% + 105px); }
+.riichi-stick-3 { top: calc(50% + 78px); right: calc(50% + 105px); transform: rotate(90deg); }
+@media (min-width: 931px) { .river { --river-w: 28px; --river-h: 38px; } }
+@media (max-width: 600px) {
+  .river { --river-w: 20px; --river-h: 29px; }
+  .discard-row { gap: 2px; }
+  .riichi-stick { width: 34px; }
+  .riichi-stick-0, .riichi-stick-1 { left: calc(50% + 68px); }
+  .riichi-stick-2, .riichi-stick-3 { right: calc(50% + 68px); }
+}
 .discard-legend { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 10px; }
 #setup-dialog { width: min(880px, 94vw); max-height: 92dvh; overflow-y: auto; padding: 24px; }
 .setup-grid { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 26px; }

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01",
+  "tests": {"count": 71, "seconds": 117.816, "passed": true},
+  "rules": {
+    "closed_kan_riichi_if_other_requirements_met": true,
+    "open_kan_riichi": false,
+    "existing_engine_legality_modified": false
+  },
+  "public_display": {
+    "declaration_tile_rotation_degrees": -90,
+    "stick_only_after_reach_accepted": true,
+    "deposit_points": 1000,
+    "called_declaration_marker_moves_to_next_discard": true,
+    "called_tiles_removed_from_visible_river": true,
+    "current_round_reset": true
+  },
+  "browser": {
+    "viewport": [1366, 768],
+    "source": "public snapshots from deterministic real GameSession seed 948",
+    "pending_stick_visible": false,
+    "accepted_stick_visible": true,
+    "accepted_tile_transform": "matrix(0, -1, 1, 0, 0, 0)",
+    "maximum_tiles_per_row": 6,
+    "sideways_slot_overlap": false,
+    "page_errors": []
+  },
+  "independent_review": "no blocking issues; four riichi tests also rerun by reviewer",
+  "remaining": ["original 334 report not reproduced", "exhaustive rule combinations and narrow viewport visual review"]
+}
