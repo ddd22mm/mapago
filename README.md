@@ -6,6 +6,31 @@
 
 ## 대국 화면 실행
 
+### Windows 더블클릭 실행
+
+Docker Desktop 설치 후 프로젝트 폴더의 **`마파고.cmd`를 더블클릭**합니다.
+Docker Desktop이 꺼져 있으면 자동 실행하고, 서버 준비가 끝나면 기본 브라우저를 엽니다.
+첫 실행은 이미지 다운로드·빌드로 시간이 걸립니다. 이후에는 기존 이미지를 사용하며,
+이미 실행 중인 대국은 재시작하지 않습니다. 시작 창을 닫아도 서버는 계속 실행됩니다.
+
+- **`마파고 종료.cmd`**: 마파고 서비스만 중지합니다. 진행 중인 대국은 사라집니다.
+- **`마파고 업데이트.cmd`**: 현재 프로젝트 소스로 이미지를 다시 빌드하고 화면을 엽니다.
+  소스 다운로드는 하지 않습니다. 업데이트 시 진행 중인 대국은 사라질 수 있습니다.
+- 오류가 나면 창에 안내가 남습니다. Docker 최초 동의·WSL 설치·가상화 설정은 Docker Desktop에서 완료해야 합니다.
+- 실행 파일 세 개와 `scripts/`는 프로젝트 안에 둡니다. 바탕화면에서는 `마파고.cmd`의 바로가기를 만드세요.
+
+포트 충돌 시 PowerShell에서 아래처럼 실행합니다. 이후 시작에도 같은 포트를 지정하세요.
+종료 파일은 포트와 관계없이 이 프로젝트의 마파고 서비스를 중지합니다.
+
+```powershell
+.\scripts\mapago.ps1 -Port 8766
+```
+
+PowerShell 정책으로 차단되면 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\mapago.ps1 -Port 8766`을 사용합니다.
+더블클릭 실행 파일도 이 프로세스에만 같은 옵션을 사용하며 시스템 실행 정책은 변경하지 않습니다.
+
+### 수동 실행 · Windows/Linux
+
 Docker Desktop을 실행한 뒤 저장소에서 다음 명령을 실행합니다.
 
 ```powershell
@@ -29,6 +54,7 @@ docker compose up --build -d
 
 | 단계 | 현재 상태 |
 | --- | --- |
+| [0. 실행 편의](https://app.notion.com/p/4280404e4333813a9238d66bbb912a18) | Windows 더블클릭 실행기 구현, Linux 실행 편의·브라우저 조작 검증은 별도 |
 | [1. 엔진 조사·실행](docs/stage-1-engine-review.md) | RiichiEnv 설치, 한 국 실행·고정 시드 재현 검증 |
 | [2. 자동 대국·기록 재생](docs/stage-2-auto-match.md) | 한 국·동풍전·반장전, 저장 행동 기반 재생·좌석별 출력 구현 |
 | [3. 사용자 대국 UI](docs/stage-3-human-ui.md) | 구현·API 검증 완료, 실제 브라우저 확인 대기 |
