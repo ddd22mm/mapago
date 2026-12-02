@@ -4,6 +4,7 @@ Shanten and visible effective copies are shape estimates, not win probabilities.
 Only private own tiles and public melds, rivers, winds and riichi are inspected.
 """
 
+import json
 from functools import lru_cache
 
 from riichienv import (ActionType, Conditions, HandEvaluator, Meld, MeldType,
@@ -142,6 +143,22 @@ def _followup_tiles(action, hand):
     return [t for t in hand if tile_type(t) not in forbidden]
 
 
+def _accepted_call(pending, observation):
+    """A request becomes a followup only after its matching public declaration."""
+    if not isinstance(pending, dict):
+        return False
+    latest = None
+    for item in observation.get('events', []):
+        event = item.get('event', item)
+        if (event.get('actor') == observation['player_id']
+                or event.get('type') in ('start_kyoku', 'end_kyoku', 'hora', 'ryukyoku')):
+            latest = event
+    return (latest is not None and latest.get('actor') == observation['player_id']
+            and latest.get('type') == pending['type']
+            and latest.get('pai') == pending['pai']
+            and sorted(latest.get('consumed', [])) == sorted(pending['consumed']))
+
+
 class CallAwareBot:
     def __init__(self, base, name, version):
         self.base, self.name, self.policy = base, name, version
@@ -164,7 +181,8 @@ class CallAwareBot:
         calls = [(i, a) for i, a in enumerate(legal_actions) if a.action_type in CALLS]
         visible = visible_counts(observation)
         override = None
-        needs_followup = self._pending is not None
+        needs_followup = _accepted_call(self._pending, observation)
+        self._pending = None  # Lost claims and round changes cannot survive another choice.
         opened = any(m['opened'] for m in melds)
         base_valid = True
         if opened and discards and legal_actions[selected].action_type == ActionType.DISCARD:
@@ -208,7 +226,9 @@ class CallAwareBot:
                     rank, tile, route = best
                 ranked.append((rank[:2], i, tile, route))
             if ranked:
-                rank, selected, self._pending, route = min(ranked)
+                rank, selected, _, route = min(ranked)
+                if legal_actions[selected].action_type in (ActionType.CHI, ActionType.PON):
+                    self._pending = json.loads(legal_actions[selected].to_mjai())
                 self.last_decision = {'policy': self.policy, 'reason': 'call_shape_yaku',
                                       'shanten': rank[0], 'visible_ukeire': -rank[1],
                                       'yaku_route': route}

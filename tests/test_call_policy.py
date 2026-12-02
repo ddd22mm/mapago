@@ -65,12 +65,14 @@ class CallPolicyTests(unittest.TestCase):
                                     14, 14, 19, 20, 17], ActionType.CHI, 4)
         obs = env.get_observations([0])[0]
         data = obs.to_dict()
+        data['events'] = list(env.mjai_log)
         data['melds'] = [[{'type': int(m.meld_type), 'tiles': list(m.tiles),
                            'opened': m.opened} for m in ms] for ms in data['melds']]
         actions = obs.legal_actions()
         chosen = actions[bot.choose(data, actions)]
         self.assertEqual(chosen.action_type, ActionType.DISCARD)
         self.assertEqual(chosen.tile // 4, 17)
+        self.assertEqual(bot.last_decision['reason'], 'post_call_legal_discard')
         env.step({0: chosen})
 
     def test_pon_yakuhai(self):
@@ -106,11 +108,19 @@ class CallPolicyTests(unittest.TestCase):
         self.assertEqual(actions[self.bot().choose(obs, actions)].action_type, ActionType.PASS)
 
     def test_unavailable_pending_discard_is_recomputed_from_legal_list(self):
-        _, obs, actions = fixture([31, 31, 31, 2, 3, 4, 11, 12, 13, 21, 22, 23, 27])
-        bot = self.bot()
-        bot._pending = 135
-        legal = [Action(ActionType.DISCARD, obs['hands'][0][0])]
-        self.assertEqual(bot.choose(obs, legal), 0)
+        env, bot = self.check_call([2, 3, 11, 12, 13, 21, 22, 23,
+                                    14, 14, 19, 20, 17], ActionType.CHI, 4)
+        native = env.get_observations([0])[0]
+        data = native.to_dict()
+        data['melds'] = [[{'type': int(m.meld_type), 'tiles': list(m.tiles),
+                           'opened': m.opened} for m in ms] for ms in data['melds']]
+        data['events'] = list(env.mjai_log)
+        # Remove the previously preferred 9p from the supplied legal subset.
+        legal = [a for a in native.legal_actions() if a.tile // 4 != 17]
+        selected = bot.choose(data, legal)
+        self.assertEqual(legal[selected].action_type, ActionType.DISCARD)
+        self.assertEqual(bot.last_decision['reason'], 'post_call_legal_discard')
+        env.step({0: legal[selected]})
 
     def test_open_kan_tenpai_keeps_actual_yaku_waits(self):
         for kans, hand in (
@@ -129,6 +139,35 @@ class CallPolicyTests(unittest.TestCase):
                             melds=[Meld(MeldType.Pon, [124, 125, 126], True)])
         actions = [Action(ActionType.DISCARD, 8), Action(ActionType.DISCARD, 116)]
         self.assertEqual(self.bot().choose(obs, actions), 0)
+
+    def test_overridden_chi_request_does_not_replace_next_base_discard(self):
+        _, request, actions = fixture([2, 3, 11, 12, 13, 21, 22, 23,
+                                       14, 14, 19, 20, 17], 4)
+        bot = self.bot()
+        self.assertEqual(actions[bot.choose(request, actions)].action_type, ActionType.CHI)
+        _, next_obs, _ = fixture([2, 3, 4, 11, 12, 13, 21, 22, 23, 27, 29],
+                                 melds=[Meld(MeldType.Pon, [124, 125, 126], True)])
+        # Another player's pon wins claim priority; our chi was never declared.
+        next_obs['events'] = [{'type': 'pon', 'actor': 1, 'pai': '2m',
+                               'consumed': ['2m', '2m']}, {'type': 'tsumo', 'actor': 0, 'pai': 'W'}]
+        legal = [Action(ActionType.DISCARD, 8), Action(ActionType.DISCARD, 116)]
+        self.assertEqual(bot.choose(next_obs, legal), 0)
+        self.assertIsNone(bot._pending)
+
+    def test_old_matching_call_before_discard_or_round_reset_is_not_followup(self):
+        for later in ({'type': 'dahai', 'actor': 0, 'pai': '9p'},
+                      {'type': 'start_kyoku'}):
+            _, request, actions = fixture([2, 3, 11, 12, 13, 21, 22, 23,
+                                           14, 14, 19, 20, 17], 4)
+            bot = self.bot()
+            bot.choose(request, actions)
+            old_call = dict(bot._pending, actor=0)
+            _, next_obs, _ = fixture([2, 3, 4, 11, 12, 13, 21, 22, 23, 27, 29],
+                                     melds=[Meld(MeldType.Pon, [124, 125, 126], True)])
+            next_obs['events'] = [old_call, later]
+            legal = [Action(ActionType.DISCARD, 8), Action(ActionType.DISCARD, 116)]
+            self.assertEqual(bot.choose(next_obs, legal), 0)
+            self.assertIsNone(bot._pending)
 
     def test_hidden_hand_invariance_and_win_priority(self):
         _, obs, actions = fixture([31, 31, 2, 3, 4, 11, 12, 13, 21, 22, 23, 27, 29], 126)
