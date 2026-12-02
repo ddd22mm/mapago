@@ -1,6 +1,6 @@
 [project]
 name = "mapago"
-version = "0.1.1"
+version = "0.1.2"
 description = "마파고 리치 마작 엔진 검증"
 requires-python = ">=3.12,<3.13"
 dependencies = ["riichienv==0.4.11"]

@@ -411,7 +411,9 @@ function render() {
   }
   document.querySelector(".dealer-badge").hidden = game.round.oya !== 0;
   $("policy-label").textContent =
-    game.bot_policy === "rule-based"
+    game.bot_policy === "rule-based-calls"
+      ? "규칙 기반 샹텐·유효패·호출 봇"
+      : game.bot_policy === "rule-based"
       ? "규칙 기반 샹텐·유효패 봇 · 치/퐁/깡 미지원"
       : game.bot_policy === "random-legal"
         ? "랜덤 합법 행동 봇"

@@ -15,10 +15,14 @@ from mapago_tools.match import make_config, play, replay
 from mapago_tools.mjsoul_model import MODEL_PATH, TENHOU_MODEL_PATH, MixedImitationBot
 
 POLICIES = ("rule-based", "mjsoul-imitation", "tenhou-imitation", "mixed-imitation")
+CALL_POLICIES = tuple(name + '-calls' for name in POLICIES)
+CALL_NAMES = {1: 'chi', 2: 'pon', 3: 'daiminkan', 8: 'ankan', 9: 'kakan'}
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def match_configs(seed_count=25, first_seed=2026120200):
+def match_configs(seed_count=25, first_seed=2026120200, calls=False):
+    if type(calls) is not bool:
+        raise ValueError('calls must be ON/OFF')
     if type(seed_count) is not int or not 1 <= seed_count <= 10000:
         raise ValueError("seed-count must be an integer in 1..10000")
     if (type(first_seed) is not int or first_seed < 0
@@ -26,14 +30,16 @@ def match_configs(seed_count=25, first_seed=2026120200):
         raise ValueError("The entire seed range must fit unsigned 64-bit integers")
     for seed in range(first_seed, first_seed + seed_count):
         for rotation in range(4):
-            names = POLICIES[rotation:] + POLICIES[:rotation]
+            policies = CALL_POLICIES if calls else POLICIES
+            names = policies[rotation:] + policies[:rotation]
             config = make_config(seed=seed, mode="hanchan", rule="mjsoul", names=names, dealer=0)
             for bot in config["bots"]:
-                if bot["name"] == "mjsoul-imitation":
+                name = bot['name'].removesuffix('-calls')
+                if name == "mjsoul-imitation":
                     bot["settings"]["model_path"] = str(MODEL_PATH)
-                elif bot["name"] == "tenhou-imitation":
+                elif name == "tenhou-imitation":
                     bot["settings"]["model_path"] = str(TENHOU_MODEL_PATH)
-                elif bot["name"] == "mixed-imitation":
+                elif name == "mixed-imitation":
                     bot["settings"].update(tenhou_model_path=str(TENHOU_MODEL_PATH),
                                            mjsoul_model_path=str(MODEL_PATH))
             yield config
@@ -50,13 +56,13 @@ def model_hashes():
 
 def source_hashes():
     names = ("compare_four_policies", "evaluate", "match", "bots", "mjsoul_model",
-             "strategy", "engine_probe")
+             "strategy", "engine_probe", "call_policy", "rules")
     return {f"mapago_tools/{name}.py": hashlib.sha256(
         (ROOT / "mapago_tools" / f"{name}.py").read_bytes()).hexdigest() for name in names}
 
 
-def evaluate(seed_count=25, first_seed=2026120200):
-    configs = list(match_configs(seed_count, first_seed))  # Validate before reading checkpoints.
+def evaluate(seed_count=25, first_seed=2026120200, calls=False):
+    configs = list(match_configs(seed_count, first_seed, calls=calls))
     before = model_hashes()
     sources = source_hashes()
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
@@ -69,6 +75,10 @@ def evaluate(seed_count=25, first_seed=2026120200):
         for bot in config["bots"]:
             seat, policy = bot["seat"], bot["version"]
             measurement = metrics(archive, seat)
+            if calls:
+                counts = Counter(item['action']['type'] for step in archive['steps']
+                                 for item in step['actions'] if item['seat'] == seat)
+                measurement['call_counts'] = {name: counts[kind] for kind, name in CALL_NAMES.items()}
             rows.setdefault(policy, []).append(measurement)
             engine_rank = verified["ranks"][seat]
             engine_ranks.setdefault(policy, []).append(engine_rank)
@@ -90,6 +100,9 @@ def evaluate(seed_count=25, first_seed=2026120200):
             "mean_engine_rank": mean(engine_ranks[policy]),
             "engine_rank_counts": dict(sorted(Counter(engine_ranks[policy]).items())),
         }
+        if calls:
+            summaries[policy]['call_counts'] = {
+                name: sum(row['call_counts'][name] for row in policy_rows) for name in CALL_NAMES.values()}
     return {
         "schema": "mapago.four-policy-comparison.v1",
         "completed_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -100,7 +113,8 @@ def evaluate(seed_count=25, first_seed=2026120200):
             "mode": "hanchan", "rule": "mjsoul", "rule_factory": "GameRule.default_mjsoul",
             "matches": len(results), "seed_blocks": seed_count,
             "first_seed": first_seed, "last_seed": first_seed + seed_count - 1,
-            "initial_dealer": 0, "base_seat_order": list(POLICIES),
+            "initial_dealer": 0, "base_seat_order": list(CALL_POLICIES if calls else POLICIES),
+            'call_policy': 'shared shanten/yaku calls v1; unchanged pretrained discard weights' if calls else 'legacy conservative pass',
             "seat_rotation": "left cyclic rotation by 0,1,2,3 for every seed; each policy plays every seat",
             "primary_rank": "score midrank: tied scores share the average of their occupied ranks",
             "engine_rank": "RiichiEnv ranks retained separately, including engine tie breaking",
@@ -128,11 +142,11 @@ def evaluate(seed_count=25, first_seed=2026120200):
     }
 
 
-def run(output, seed_count=25, first_seed=2026120200):
+def run(output, seed_count=25, first_seed=2026120200, calls=False):
     output = Path(output)
     if output.exists():
         raise FileExistsError(f"Output already exists: {output}")
-    report = evaluate(seed_count, first_seed)
+    report = evaluate(seed_count, first_seed, calls=calls)
     serialized = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8") as stream:
@@ -145,9 +159,10 @@ def main():
     parser.add_argument("--seed-count", type=int, default=25)
     parser.add_argument("--first-seed", type=int, default=2026120200)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument('--calls', action='store_true', help='Use the new call-aware variants for all four policies')
     args = parser.parse_args()
     try:
-        report = run(args.output, args.seed_count, args.first_seed)
+        report = run(args.output, args.seed_count, args.first_seed, calls=args.calls)
     except (ValueError, OSError) as exc:
         parser.exit(1, f"Benchmark failed: {exc}\n")
     print(json.dumps(report["policies"], ensure_ascii=False, allow_nan=False))

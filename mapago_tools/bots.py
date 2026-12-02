@@ -28,6 +28,16 @@ def bot_configs(names, seed):
         raise ValueError("Exactly four bot policies required")
     configs = []
     for seat, name in enumerate(names):
+        if not isinstance(name, str):
+            raise ValueError('Unknown bot policy')
+        if name.endswith('-calls') and name[:-6] in (
+                'rule-based', 'mjsoul-imitation', 'tenhou-imitation', 'mixed-imitation'):
+            base = bot_configs([name[:-6]] * 4, seed)[seat]
+            configs.append({**base, 'name': name, 'version': name + '-v1',
+                            'settings': {**base.get('settings', {}),
+                                         'base_policy_version': base['version'],
+                                         'call_policy': 'shanten-yaku-v1'}})
+            continue
         if name not in ("first-legal", "random-legal", "rule-based", "mjsoul-imitation", "tenhou-imitation", "mixed-imitation"):
             raise ValueError("Unknown bot policy")
         version = (POLICY_VERSION if name == "rule-based" else
@@ -51,6 +61,18 @@ def bot_configs(names, seed):
 def create_bots(configs):
     bots = []
     for config in configs:
+        if config['name'].endswith('-calls'):
+            from mapago_tools.call_policy import CallAwareBot
+            base_name = config['name'][:-6]
+            expected = bot_configs([base_name] * 4, config['seed'])[0]['version']
+            if (config['version'] != config['name'] + '-v1'
+                    or config['settings'].get('base_policy_version') != expected
+                    or config['settings'].get('call_policy') != 'shanten-yaku-v1'):
+                raise ValueError('Call policy or base policy version mismatch')
+            base_config = {**config, 'name': base_name, 'version': expected}
+            base = create_bots([base_config])[0]
+            bots.append(CallAwareBot(base, config['name'], config['version']))
+            continue
         if config["name"] == "rule-based":
             bot = RuleBasedBot(config["name"], config["seed"])
         elif config["name"] == "mixed-imitation":
