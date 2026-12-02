@@ -9,6 +9,7 @@ from riichienv.convert import tid_to_mjai
 
 from mapago_tools.bots import create_bots
 from mapago_tools.match import MAX_STEPS, SCHEMA, MatchEngine, digest, make_config
+from mapago_tools.strategy import visible_counts
 
 ACTION_NAMES = {
     int(ActionType.DISCARD): "타패", int(ActionType.CHI): "치",
@@ -20,17 +21,35 @@ ACTION_NAMES = {
 }
 
 
-def tenpai_display(hand, actions):
+def tenpai_display(hand, actions, state=None):
     """Own hand shape only; readiness does not imply a legal win or riichi."""
-    previews = {}
+    public = {'discards': [[], [], [], []], 'melds': [[], [], [], []], **(state or {}),
+              'player_id': 0, 'hands': [hand, [], [], []]}
+    remaining = visible_counts(public)
+
+    def waits(rest):
+        result = []
+        for kind in range(34):
+            available = next((tile for tile in range(kind * 4, kind * 4 + 4) if tile not in rest), None)
+            if available is not None and calculate_shanten(rest + [available]) == -1:
+                # Show the ordinary five; its count also includes unseen red copies.
+                result.append({'tile': tid_to_mjai(kind * 4 + 1), 'remaining': remaining[kind]})
+        return result
+
+    previews, discard_waits = {}, {}
     for action in actions:
         if action['kind'] == int(ActionType.DISCARD):
             rest = list(hand)
             rest.remove(action['tile_id'])
             previews[str(action['tile_id'])] = calculate_shanten(rest) == 0
+            if previews[str(action['tile_id'])]:
+                discard_waits[str(action['tile_id'])] = waits(rest)
+    current = calculate_shanten(hand) == 0 if len(hand) % 3 == 1 else None
     return {
-        'current': calculate_shanten(hand) == 0 if len(hand) % 3 == 1 else None,
+        'current': current,
         'discards': previews,
+        'waits': waits(list(hand)) if current else [],
+        'discard_waits': discard_waits,
     }
 
 
@@ -226,7 +245,7 @@ class GameSession:
             "viewer": 0, "rule": self.rule, "bot_policy": self.policy,
             "mode": self.mode, "rule_options": copy.deepcopy(self.rule_options),
             "state": state, "actions": actions,
-            "tenpai": tenpai_display(state['hands'][0], actions) if not done else None,
+            "tenpai": tenpai_display(state['hands'][0], actions, state) if not done else None,
             "round": {**{key: start[key] for key in ("bakaze", "kyoku", "honba", "oya")},
                       'seq': round_events[0]['seq']},
             'previous_round': copy.deepcopy(previous_round),

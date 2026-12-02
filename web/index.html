@@ -140,6 +140,7 @@
               </div>
               <span class="hand-count" id="hand-count">0장</span>
             </div>
+            <div id="tenpai-waits" class="tenpai-waits" hidden aria-label="대기패와 공개 정보 기준 남은 장수"></div>
             <div
               id="hand"
               class="hand"
@@ -219,7 +220,7 @@
           <option value="tenhou">천봉 프리셋</option></select
         ><label for="policy">AI 행동 방식</label
         ><select id="policy">
-          <option value="rule-based" selected>규칙 기반 (샹텐·유효패)</option>
+          <option value="rule-based" selected>규칙 기반 (샹텐·유효패 · 치/퐁/깡 미지원)</option>
           <option value="random-legal">랜덤 합법 행동</option>
           <option value="first-legal">첫 번째 합법 행동</option>
         </select>
@@ -233,7 +234,7 @@
           <option value="on">ON · 내 텐파이 O/X 표시</option>
           <option value="off">OFF · 숨기기</option>
         </select>
-        <p class="form-note">선택 즉시 적용되며 이 브라우저에 저장됩니다. 타패 전에는 선택한 패를 버린 뒤의 상태입니다. 역·후리텐·리치 가능 여부와는 다릅니다.</p>
+        <p class="form-note">선택 즉시 적용되며 이 브라우저에 저장됩니다. 타패 전에는 선택한 패를 버린 뒤의 대기패를 표시합니다. 남은 장수는 내 손패·버림패·공개 후로·도라 표시패를 제외한 수이며, 상대 손패와 왕패에 있을 수도 있습니다. 역·후리텐·리치 가능 여부와는 다릅니다.</p>
         </div><section class="setup-rules" aria-label="세부 규칙">
           <h3>세부 규칙 <small>설정은 실제 엔진에 적용됩니다</small></h3>
           <div id="rule-options"></div>

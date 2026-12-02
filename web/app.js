@@ -412,7 +412,7 @@ function render() {
   document.querySelector(".dealer-badge").hidden = game.round.oya !== 0;
   $("policy-label").textContent =
     game.bot_policy === "rule-based"
-      ? "규칙 기반 샹텐·유효패 봇"
+      ? "규칙 기반 샹텐·유효패 봇 · 치/퐁/깡 미지원"
       : game.bot_policy === "random-legal"
         ? "랜덤 합법 행동 봇"
         : "첫 번째 합법 행동 봇";
@@ -452,6 +452,18 @@ function renderTenpai() {
   status.hidden = !showTenpai || typeof ready !== "boolean";
   status.textContent = status.hidden ? "" :
     `${preview ? "선택패 타패 후 · " : ""}텐파이 ${ready ? "O" : "X"}`;
+  const panel = $("tenpai-waits");
+  panel.replaceChildren();
+  panel.hidden = status.hidden || !ready;
+  if (panel.hidden) return;
+  const waits = preview ? info.discard_waits?.[String(selected)] || [] : info.waits || [];
+  panel.append(el("small", "wait-caption", `대기패 · 미확인 ${waits.reduce((sum, wait) => sum + wait.remaining, 0)}장`));
+  for (const wait of waits) {
+    const item = el("span", "wait-item");
+    item.title = "내 손패와 공개된 패를 제외한 수 · 상대 손패와 왕패에 있을 수도 있습니다.";
+    item.append(tile(wait.tile), el("span", "", `${wait.remaining}장`));
+    panel.append(item);
+  }
 }
 function scheduleAi() {
   if (game?.status !== "thinking" || busy || aiTimer !== null || document.querySelector("dialog[open]")) return;

@@ -1,0 +1,146 @@
+{
+  "sampled_seeds": 1,
+  "cases": [
+    {
+      "call": "ActionType.CHI",
+      "seed": 0,
+      "step": 3,
+      "seat": 3,
+      "choices": [
+        {
+          "policy": "rule-based",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "mjsoul-imitation-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "tenhou-imitation-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        }
+      ]
+    },
+    {
+      "call": "ActionType.PON",
+      "seed": 0,
+      "step": 11,
+      "seat": 1,
+      "choices": [
+        {
+          "policy": "rule-based",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "mjsoul-imitation-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "tenhou-imitation-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        }
+      ]
+    },
+    {
+      "call": "ActionType.DAIMINKAN",
+      "seed": 0,
+      "step": 11,
+      "seat": 1,
+      "choices": [
+        {
+          "policy": "rule-based",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "mjsoul-imitation-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "tenhou-imitation-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        },
+        {
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "chosen": "ActionType.PASS",
+          "reason": "conservative_pass"
+        }
+      ]
+    },
+    {
+      "call": "ActionType.KAKAN",
+      "seed": 0,
+      "step": 17,
+      "seat": 1,
+      "choices": [
+        {
+          "policy": "rule-based",
+          "chosen": "ActionType.DISCARD",
+          "reason": "shanten_ukeire_safety"
+        },
+        {
+          "policy": "mjsoul-imitation-v1",
+          "chosen": "ActionType.DISCARD",
+          "reason": "learned_discard_ranking"
+        },
+        {
+          "policy": "tenhou-imitation-v1",
+          "chosen": "ActionType.DISCARD",
+          "reason": "learned_discard_ranking"
+        },
+        {
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "chosen": "ActionType.DISCARD",
+          "reason": "learned_discard_ranking"
+        }
+      ]
+    },
+    {
+      "call": "ActionType.ANKAN",
+      "seed": 0,
+      "step": 384,
+      "seat": 1,
+      "choices": [
+        {
+          "policy": "rule-based",
+          "chosen": "ActionType.DISCARD",
+          "reason": "shanten_ukeire_safety"
+        },
+        {
+          "policy": "mjsoul-imitation-v1",
+          "chosen": "ActionType.DISCARD",
+          "reason": "learned_discard_ranking"
+        },
+        {
+          "policy": "tenhou-imitation-v1",
+          "chosen": "ActionType.DISCARD",
+          "reason": "learned_discard_ranking"
+        },
+        {
+          "policy": "tenhou-mjsoul-mix-80-20-v1",
+          "chosen": "ActionType.DISCARD",
+          "reason": "learned_discard_ranking"
+        }
+      ]
+    }
+  ],
+  "note": "Actual engine legal calls. Diagnostic only; policies and frozen benchmark unchanged."
+}

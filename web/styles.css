@@ -1357,6 +1357,16 @@ select {
 .round-counters { padding-top: 4px; margin-top: 3px; }
 .hand-panel { padding: 6px 16px; min-height: 0; }
 .hand-heading { margin-bottom: 6px; }
+.tenpai-waits { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+.tenpai-waits[hidden] { display: none; }
+.wait-caption { color: #b6c9c6; }
+.wait-item { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.tenpai-waits .tile { width: 26px; height: 36px; min-width: 26px; }
+.tenpai-waits .tile .man-number { font-size: 17px; }
+.tenpai-waits .tile .man-suit { font-size: 10px; }
+.tenpai-waits .tile .honor { font-size: 22px; }
+.tenpai-waits .tile svg { width: 23px; height: 31px; }
+.tenpai-waits .tile .tile-code { display: none; }
 .hand { min-height: 76px; padding-top: 8px; }
 .own-melds:empty { display: none; }
 .action-row { min-height: 36px; margin-top: 4px; padding-top: 4px; }
