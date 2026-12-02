@@ -1,10 +1,21 @@
 import unittest
 
 from mapago_tools.bots import bot_configs, create_bots
+from mapago_tools import compare_four_policies as comparison
 from mapago_tools.compare_four_policies import match_configs
 
 
 class CallRegistrationTests(unittest.TestCase):
+    def test_call_counts_include_only_executed_public_events(self):
+        archive = {'steps': [{'actions': [
+            {'seat': 0, 'action': {'type': 1}},  # A chi request lost to seat 1's pon.
+            {'seat': 1, 'action': {'type': 2}}],
+            'events': [{'event': {'type': 'pon', 'actor': 1}}]},
+            {'actions': [], 'events': [{'event': {'type': 'ankan', 'actor': 0}}]}]}
+        self.assertEqual(comparison.executed_calls(archive, 0),
+                         {'chi': 0, 'pon': 0, 'daiminkan': 0, 'ankan': 1, 'kakan': 0})
+        self.assertEqual(comparison.executed_calls(archive, 1)['pon'], 1)
+
     def test_invalid_policy_types_remain_value_errors(self):
         for name in (None, 3, [], {}):
             with self.subTest(name=name), self.assertRaises(ValueError):

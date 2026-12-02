@@ -20,6 +20,12 @@ CALL_NAMES = {1: 'chi', 2: 'pon', 3: 'daiminkan', 8: 'ankan', 9: 'kakan'}
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def executed_calls(archive, seat):
+    counts = Counter(item['event']['type'] for step in archive['steps']
+                     for item in step['events'] if item['event'].get('actor') == seat)
+    return {name: counts[name] for name in CALL_NAMES.values()}
+
+
 def match_configs(seed_count=25, first_seed=2026120200, calls=False):
     if type(calls) is not bool:
         raise ValueError('calls must be ON/OFF')
@@ -76,9 +82,7 @@ def evaluate(seed_count=25, first_seed=2026120200, calls=False):
             seat, policy = bot["seat"], bot["version"]
             measurement = metrics(archive, seat)
             if calls:
-                counts = Counter(item['action']['type'] for step in archive['steps']
-                                 for item in step['actions'] if item['seat'] == seat)
-                measurement['call_counts'] = {name: counts[kind] for kind, name in CALL_NAMES.items()}
+                measurement['call_counts'] = executed_calls(archive, seat)
             rows.setdefault(policy, []).append(measurement)
             engine_rank = verified["ranks"][seat]
             engine_ranks.setdefault(policy, []).append(engine_rank)
@@ -115,6 +119,7 @@ def evaluate(seed_count=25, first_seed=2026120200, calls=False):
             "first_seed": first_seed, "last_seed": first_seed + seed_count - 1,
             "initial_dealer": 0, "base_seat_order": list(CALL_POLICIES if calls else POLICIES),
             'call_policy': 'shared shanten/yaku calls v1; unchanged pretrained discard weights' if calls else 'legacy conservative pass',
+            'call_count_scope': 'executed public chi/pon/daiminkan/ankan/kakan events, not selected requests',
             "seat_rotation": "left cyclic rotation by 0,1,2,3 for every seed; each policy plays every seat",
             "primary_rank": "score midrank: tied scores share the average of their occupied ranks",
             "engine_rank": "RiichiEnv ranks retained separately, including engine tie breaking",
