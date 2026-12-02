@@ -1,0 +1,8171 @@
+{
+  "schema": "mapago.four-policy-comparison.v1",
+  "completed_at_utc": "2026-12-02T07:20:24.874074+00:00",
+  "engine_version": "0.4.11",
+  "code": {
+    "git_head": "965415270669526bebbc41193087c1c2fa669073",
+    "source_sha256": {
+      "mapago_tools/compare_four_policies.py": "e6bd8b23c5c468f749f293c1aaa3bc33652915c52deb2492b406ed0bb2886964",
+      "mapago_tools/evaluate.py": "ffa656fa46973cde595e298b6a4ae116002506686c839cc9b82566361ead8b10",
+      "mapago_tools/match.py": "46c134df1f0bda25280648da3670dc2909754acf268072ca26e826c767cf51f4",
+      "mapago_tools/bots.py": "38f70efc5142fd10e30017caaa50fcf60492dbfc18a86674412567195bde668e",
+      "mapago_tools/mjsoul_model.py": "5ec83bace42ba490c9f31fb369121da6dd58304d98bd7ae7346fe28dfba5fa5f",
+      "mapago_tools/strategy.py": "fee95a358a6b53390f149fce80bc1cd4d83354bce985e95b20dfa89617034c02",
+      "mapago_tools/engine_probe.py": "a25c8f280e54063e6a86ebdfedbd504593956a9f9972d3d112b12094bd109e46",
+      "mapago_tools/call_policy.py": "b821995e7eedf735bbd401a44c0cd74d1fb5fd887e433940c25f03ac0259bd9d",
+      "mapago_tools/rules.py": "bf0583b306f3e1a6ba39957481ea61276b59150a18a346e7fbc5866822470265"
+    },
+    "scope": "HEAD identifies the base commit; source hashes identify the executed files"
+  },
+  "protocol": {
+    "mode": "hanchan",
+    "rule": "mjsoul",
+    "rule_factory": "GameRule.default_mjsoul",
+    "matches": 100,
+    "seed_blocks": 25,
+    "first_seed": 2026120300,
+    "last_seed": 2026120324,
+    "initial_dealer": 0,
+    "base_seat_order": [
+      "rule-based-calls",
+      "mjsoul-imitation-calls",
+      "tenhou-imitation-calls",
+      "mixed-imitation-calls"
+    ],
+    "call_policy": "shared shanten/yaku calls v1; unchanged pretrained discard weights",
+    "seat_rotation": "left cyclic rotation by 0,1,2,3 for every seed; each policy plays every seat",
+    "primary_rank": "score midrank: tied scores share the average of their occupied ranks",
+    "engine_rank": "RiichiEnv ranks retained separately, including engine tie breaking",
+    "replay_verified": true,
+    "model_sha256_before": {
+      "mjsoul-imitation-v1": "d23504759dd8af876d68b06c2d7e52ef475af34a9bae1d29f350bc9946e46067",
+      "tenhou-imitation-v1": "b5b7476f580e26067a97871a751b69c39e4faed659e89aba74d94d533756f2b6",
+      "tenhou-mjsoul-mix-80-20-v1": "2898eddc086f992b2a802dfd9c13d014850679cbdd1d29a8a5b4fd190a463498"
+    },
+    "model_sha256_after": {
+      "mjsoul-imitation-v1": "d23504759dd8af876d68b06c2d7e52ef475af34a9bae1d29f350bc9946e46067",
+      "tenhou-imitation-v1": "b5b7476f580e26067a97871a751b69c39e4faed659e89aba74d94d533756f2b6",
+      "tenhou-mjsoul-mix-80-20-v1": "2898eddc086f992b2a802dfd9c13d014850679cbdd1d29a8a5b4fd190a463498"
+    },
+    "mixture": {
+      "tenhou_weight": 0.8,
+      "mjsoul_weight": 0.2,
+      "method": "linear blend of existing source ranker weights; no retraining",
+      "hash_scope": "canonical JSON of mixed policy id, features, and blended weights"
+    },
+    "training": "existing frozen checkpoints only; no fit or tuning on these benchmark seeds"
+  },
+  "policies": {
+    "rule-based-calls-v1": {
+      "seat_samples": 100,
+      "rounds": 977,
+      "mean_midrank": 1.65,
+      "mean_score_delta": 17248,
+      "win_count": 426,
+      "win_rate": 0.436028659160696,
+      "deal_in_claim_count": 61,
+      "deal_in_claims_per_round": 0.062436028659160696,
+      "mean_engine_rank": 1.65,
+      "engine_rank_counts": {
+        "1": 56,
+        "2": 26,
+        "3": 15,
+        "4": 3
+      },
+      "call_counts": {
+        "chi": 414,
+        "pon": 438,
+        "daiminkan": 4,
+        "ankan": 33,
+        "kakan": 4
+      }
+    },
+    "mjsoul-imitation-calls-v1": {
+      "seat_samples": 100,
+      "rounds": 977,
+      "mean_midrank": 2.84,
+      "mean_score_delta": -6179,
+      "win_count": 206,
+      "win_rate": 0.21084953940634596,
+      "deal_in_claim_count": 217,
+      "deal_in_claims_per_round": 0.22210849539406347,
+      "mean_engine_rank": 2.84,
+      "engine_rank_counts": {
+        "1": 23,
+        "2": 13,
+        "3": 21,
+        "4": 43
+      },
+      "call_counts": {
+        "chi": 673,
+        "pon": 603,
+        "daiminkan": 64,
+        "ankan": 44,
+        "kakan": 44
+      }
+    },
+    "tenhou-imitation-calls-v1": {
+      "seat_samples": 100,
+      "rounds": 977,
+      "mean_midrank": 2.35,
+      "mean_score_delta": -1243,
+      "win_count": 154,
+      "win_rate": 0.15762538382804503,
+      "deal_in_claim_count": 82,
+      "deal_in_claims_per_round": 0.08393039918116683,
+      "mean_engine_rank": 2.35,
+      "engine_rank_counts": {
+        "1": 8,
+        "2": 55,
+        "3": 31,
+        "4": 6
+      },
+      "call_counts": {
+        "chi": 612,
+        "pon": 376,
+        "daiminkan": 12,
+        "ankan": 10,
+        "kakan": 36
+      }
+    },
+    "mixed-imitation-calls-v1": {
+      "seat_samples": 100,
+      "rounds": 977,
+      "mean_midrank": 3.16,
+      "mean_score_delta": -9826,
+      "win_count": 102,
+      "win_rate": 0.10440122824974411,
+      "deal_in_claim_count": 190,
+      "deal_in_claims_per_round": 0.19447287615148415,
+      "mean_engine_rank": 3.16,
+      "engine_rank_counts": {
+        "1": 13,
+        "2": 6,
+        "3": 33,
+        "4": 48
+      },
+      "call_counts": {
+        "chi": 474,
+        "pon": 688,
+        "daiminkan": 14,
+        "ankan": 7,
+        "kakan": 17
+      }
+    }
+  },
+  "matches": [
+    {
+      "seed": 2026120300,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 34200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 9200,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 3,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 2,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 13000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12000,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 2,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 28600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 14,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 24200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -800,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120300,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 26600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 1600,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 8,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 33400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 8400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 8,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 18700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -6300,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 3,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 21300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3700,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120300,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 38800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 13800,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 22200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -2800,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 18400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -6600,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 20600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4400,
+          "wins": 3,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 7,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120300,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 25400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 32800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 7800,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 14600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10400,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 9,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 27200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2200,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 11,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120301,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 32800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 7800,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 14600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10400,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 8,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 27200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2200,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 12,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 25400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120301,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 2400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -22600,
+          "wins": 1,
+          "deal_ins": 4,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 23900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -1100,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 10,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 30400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 5400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 43300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18300,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120301,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 33100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 8100,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 22300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2700,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 3,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 18500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -6500,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 26100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 1100,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120301,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 31400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6400,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 5,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 38300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 13300,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 2,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 19500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5500,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 13,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 10800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14200,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 6,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120302,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 34300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 9300,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 18500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6500,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 12,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -7200,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 8,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 29400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4400,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 4,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120302,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 7200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -17800,
+          "wins": 1,
+          "deal_ins": 4,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 9,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 27500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2500,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 12,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 24300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -700,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 41000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16000,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120302,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 14,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 22400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -2600,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 10,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 11200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -13800,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 9,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 44400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 19400,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 5,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 22000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3000,
+          "wins": 4,
+          "deal_ins": 4,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 11,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120302,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 31700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6700,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 3,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 17100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7900,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 15800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -9200,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 35400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 10400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120303,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 14500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -10500,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 9600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -15400,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 32800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7800,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 43100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18100,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120303,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 12800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -12200,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 9,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 26400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 1400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 7,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 20100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4900,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 40700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 15700,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120303,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 25700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 700,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 10,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 7400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -17600,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 33200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 8200,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 33700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 8700,
+          "wins": 4,
+          "deal_ins": 3,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 10,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120303,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 14,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 10900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14100,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 8,
+            "pon": 10,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 34100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 9100,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 5,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 32600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7600,
+          "wins": 5,
+          "deal_ins": 4,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 11,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 22400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2600,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 10,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120304,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 11700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -13300,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 12600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -12400,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 32900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7900,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 42800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 17800,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120304,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 22100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2900,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 36200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 11200,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 8,
+            "pon": 3,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 13300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11700,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 7,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 28400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 3,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120304,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 24600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -400,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 7,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 5800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -19200,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 32900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7900,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 36700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 11700,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 10,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120304,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 5100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -19900,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 33800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 8800,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 38700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 13700,
+          "wins": 5,
+          "deal_ins": 3,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 10,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 22400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2600,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 9,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120305,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 36500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 11500,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 41900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16900,
+          "wins": 5,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 11,
+            "pon": 7,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 20400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4600,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 8,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 1200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -23800,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120305,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -5000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -30000,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 33600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 8600,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 8,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 58400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 33400,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 7,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 13000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -12000,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 9,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120305,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 32200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7200,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 3000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -22000,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 28400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 3400,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 36400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 11400,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 2
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120305,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 4500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -20500,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 10,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 32800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7800,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 41400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16400,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 11,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 21300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3700,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120306,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 39000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 14000,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 40400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 15400,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 11,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 19000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6000,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 1600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -23400,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 10,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120306,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 46200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 21200,
+          "wins": 5,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 11,
+            "pon": 7,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7700,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -24500,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 36000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 11000,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 3,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120306,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 25600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 8,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 60400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 35400,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 2,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 15000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -10000,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 9,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -1000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26000,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120306,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25800,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 23600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -1400,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 47800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22800,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 2
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 29400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4400,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120307,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 29500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4500,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 44800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 19800,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 2
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 27800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 2800,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -2100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27100,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120307,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 43400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18400,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 10,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8000,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -24400,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 39000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 14000,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 3,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120307,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 12200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -12800,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 0,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -1300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26300,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 41700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 16700,
+          "wins": 6,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 47400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22400,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 8,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120307,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 45300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 20300,
+          "wins": 4,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 2,
+            "pon": 7,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 20500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4500,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 9,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -1600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26600,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 10,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 35800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 10800,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 12,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120308,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 6,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 22000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3000,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 6,
+          "call_counts": {
+            "chi": 8,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -6000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -31000,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 6,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 25600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 6,
+          "call_counts": {
+            "chi": 6,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 58400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 33400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 6,
+          "call_counts": {
+            "chi": 2,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120308,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 45800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 20800,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 26800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 1800,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -2100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27100,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 5,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 29500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4500,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120308,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 16600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8400,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25700,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 39800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 14800,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 44300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 19300,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 9,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120308,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25500,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 38600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 13600,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 3,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 47900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22900,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 7,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 14000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -11000,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 0,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120309,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 34700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 9700,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 47900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22900,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7100,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 0,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25500,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120309,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 5,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -4000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -29000,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 23600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -1400,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 4,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 58400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 33400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 1,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 22000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3000,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 6,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120309,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 7,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 28500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3500,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 7,
+          "call_counts": {
+            "chi": 2,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -1400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26400,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 7,
+          "call_counts": {
+            "chi": 5,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 25700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 700,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 7,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 47200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22200,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 7,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120309,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 36500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 11500,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 47300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22300,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 16600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8400,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 2,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120310,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 35800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 10800,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 47300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22300,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7400,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 0,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25700,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120310,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 4,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -7200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -32200,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 20400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 2,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 56400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 31400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 1,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 30400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 5400,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 4,
+            "pon": 0,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120310,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 4,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 23900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -1100,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 4,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 58700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 33700,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 1,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 20900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4100,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 5,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -3500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -28500,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120310,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 6,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -1100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26100,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 6,
+          "call_counts": {
+            "chi": 5,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 26000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": 1000,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 6,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 46100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 21100,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 6,
+          "call_counts": {
+            "chi": 5,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 29000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4000,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 6,
+          "call_counts": {
+            "chi": 2,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120311,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 28200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3200,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 55100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 30100,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7700,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 0,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25600,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120311,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 5,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 20800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4200,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 49700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 24700,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 3,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -6100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -31100,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 4,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 35600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 10600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 3,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120311,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 3,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 22400,
+          "engine_rank": 2,
+          "rank": 2.5,
+          "score_delta": -2600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 3,
+          "call_counts": {
+            "chi": 2,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 58400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 33400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 3,
+          "call_counts": {
+            "chi": 1,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 22400,
+          "engine_rank": 3,
+          "rank": 2.5,
+          "score_delta": -2600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 3,
+          "call_counts": {
+            "chi": 4,
+            "pon": 0,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -3200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -28200,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 3,
+          "call_counts": {
+            "chi": 3,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120311,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 4000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -21000,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 28300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3300,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 49900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 24900,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 2,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7200,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 3,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120312,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 29300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4300,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 48900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 23900,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 3,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 18800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6200,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 2,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 3000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -22000,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120312,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 42300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 17300,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 9,
+            "pon": 5,
+            "daiminkan": 2,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 14600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -10400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 2,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -4100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -29100,
+          "wins": 1,
+          "deal_ins": 4,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 6,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 47200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22200,
+          "wins": 6,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 7,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120312,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 4,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 49700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 24700,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -6100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -31100,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 3,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 33600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 8600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 1,
+            "pon": 0,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 22800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 4,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120312,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 2,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 57100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 32100,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 2,
+          "call_counts": {
+            "chi": 0,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 22400,
+          "engine_rank": 2,
+          "rank": 2.5,
+          "score_delta": -2600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 2,
+          "call_counts": {
+            "chi": 2,
+            "pon": 0,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -1900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26900,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 2,
+          "call_counts": {
+            "chi": 1,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 22400,
+          "engine_rank": 3,
+          "rank": 2.5,
+          "score_delta": -2600,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 2,
+          "call_counts": {
+            "chi": 1,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120313,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 66500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 41500,
+          "wins": 7,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 0,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -1300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26300,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -7400,
+          "wins": 2,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 17200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7800,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 2,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120313,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 39800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 14800,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 4,
+            "daiminkan": 2,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 16800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8200,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 1,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 3500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -21500,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 39900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 14900,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120313,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 3,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 46600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 21600,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 3,
+          "call_counts": {
+            "chi": 2,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": -2800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27800,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 3,
+          "call_counts": {
+            "chi": 3,
+            "pon": 0,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 33300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 8300,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 3,
+          "call_counts": {
+            "chi": 1,
+            "pon": 0,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 22900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 3,
+          "call_counts": {
+            "chi": 2,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120313,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 5,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 43900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18900,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 0,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 22800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2200,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -1600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26600,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 5,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 34900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 9900,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 5,
+          "call_counts": {
+            "chi": 6,
+            "pon": 3,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120314,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 54300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 29300,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 0,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25700,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 28900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3900,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 17500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7500,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120314,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 27600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2600,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 2,
+            "daiminkan": 2,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 17000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8000,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 1,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 15700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -9300,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 39700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 14700,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120314,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 32000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7000,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 2000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -23000,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 71800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 46800,
+          "wins": 8,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 1,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -5800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -30800,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120314,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 10500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -14500,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 57000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 32000,
+          "wins": 7,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 1,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -4800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -29800,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 37300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 12300,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120315,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 66100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 41100,
+          "wins": 7,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 0,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -5100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -30100,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 28600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3600,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 10400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -14600,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120315,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 17900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -7100,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 7,
+            "pon": 2,
+            "daiminkan": 2,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 19700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -5300,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 1,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 19400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5600,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 4,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 43000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18000,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 5,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120315,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 20300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -4700,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 18000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7000,
+          "wins": 2,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 65200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 40200,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -3500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -28500,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 4,
+            "daiminkan": 2,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120315,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 4000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -21000,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 62800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 37800,
+          "wins": 7,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 1,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -3800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -28800,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 37000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 12000,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120316,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 62800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 37800,
+          "wins": 7,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 0,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -3800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -28800,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 29300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4300,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 11700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -13300,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120316,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 18800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6200,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 24700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -300,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 9,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 17400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -7600,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 9,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 39100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 14100,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 2,
+            "pon": 1,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120316,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 18200,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -6800,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 10800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -14200,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 60700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 35700,
+          "wins": 7,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 7,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 10300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14700,
+          "wins": 2,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 6,
+            "pon": 4,
+            "daiminkan": 2,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120316,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 19300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5700,
+          "wins": 2,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 63400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 38400,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -4600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -29600,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 3,
+            "daiminkan": 2,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 21900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -3100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120317,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 58900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 33900,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 0,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -3500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -28500,
+          "wins": 0,
+          "deal_ins": 4,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 29000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 4000,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 15600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -9400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 8,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120317,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 12000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -13000,
+          "wins": 3,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 21900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 12,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 34300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 9300,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 31800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6800,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 2,
+            "pon": 1,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120317,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 22400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -2600,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 10,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 14600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -10400,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 12,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 42400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 17400,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 3,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 20600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -4400,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 10,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120317,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 4600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -20400,
+          "wins": 1,
+          "deal_ins": 4,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 7,
+            "pon": 10,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 70100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 45100,
+          "wins": 8,
+          "deal_ins": 0,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 7,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -24100,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 9,
+            "pon": 6,
+            "daiminkan": 3,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 24400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120318,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 68600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 43600,
+          "wins": 8,
+          "deal_ins": 0,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 7,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 1300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -23700,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 8,
+            "pon": 6,
+            "daiminkan": 2,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 24800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -200,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 5300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -19700,
+          "wins": 1,
+          "deal_ins": 4,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 7,
+            "pon": 10,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120318,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 7,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -2200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27200,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 7,
+          "call_counts": {
+            "chi": 2,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 28700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 3700,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 7,
+          "call_counts": {
+            "chi": 1,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 14600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -10400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 7,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 58900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 33900,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 7,
+          "call_counts": {
+            "chi": 0,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120318,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 19900,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5100,
+          "wins": 0,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 11,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 31300,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6300,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 39700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 14700,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 9100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -15900,
+          "wins": 3,
+          "deal_ins": 2,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120318,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 10400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -14600,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 12,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 43800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 18800,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 18200,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6800,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 8,
+            "pon": 12,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 27600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2600,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 11,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120319,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 46200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 21200,
+          "wins": 4,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 17600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7400,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 8,
+            "pon": 12,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 27000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 2000,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 11,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 9200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -15800,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 12,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120319,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25700,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 8,
+            "pon": 6,
+            "daiminkan": 2,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 25800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 800,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 6600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -18400,
+          "wins": 1,
+          "deal_ins": 4,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 7,
+            "pon": 10,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 68300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 43300,
+          "wins": 8,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 7,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120319,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 19400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -5600,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 4,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 2700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -22300,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 6,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 79000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 54000,
+          "wins": 11,
+          "deal_ins": 0,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 3,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -1100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -26100,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 6,
+            "pon": 7,
+            "daiminkan": 2,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120319,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 17100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7900,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 41100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16100,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 16700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -8300,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 9,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 25100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 100,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 13,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120320,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 45800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 20800,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 16100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8900,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 9,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 24500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -500,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 10,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 13600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11400,
+          "wins": 1,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120320,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 17600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -7400,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 7,
+            "pon": 11,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 26000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 1000,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 12,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 8700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16300,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 9,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 47700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 22700,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 5,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120320,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 25800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 800,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 8600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -16400,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 66300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 41300,
+          "wins": 7,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -25700,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 7,
+            "pon": 6,
+            "daiminkan": 2,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120320,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 15,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 8000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -17000,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 15,
+          "call_counts": {
+            "chi": 6,
+            "pon": 15,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 81500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 56500,
+          "wins": 10,
+          "deal_ins": 0,
+          "rounds": 15,
+          "call_counts": {
+            "chi": 3,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -24200,
+          "wins": 3,
+          "deal_ins": 4,
+          "rounds": 15,
+          "call_counts": {
+            "chi": 6,
+            "pon": 8,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 9700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -15300,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 15,
+          "call_counts": {
+            "chi": 8,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120321,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 14,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 84400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 59400,
+          "wins": 10,
+          "deal_ins": 0,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 3,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": -2300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -27300,
+          "wins": 2,
+          "deal_ins": 4,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 12400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -12600,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 8,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 5500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -19500,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 7,
+            "pon": 14,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120321,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 16100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8900,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 9,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 24500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -500,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 9,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 8200,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16800,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 7,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 51200,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 26200,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120321,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 23900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -1100,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 11,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 4600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -20400,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 7,
+            "pon": 11,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 53000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 28000,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 18500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -6500,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 6,
+            "pon": 13,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120321,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 14,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 7400,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -17600,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 7,
+            "pon": 15,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 74900,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 49900,
+          "wins": 9,
+          "deal_ins": 0,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 5,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 4000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -21000,
+          "wins": 3,
+          "deal_ins": 3,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 7,
+            "pon": 8,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 13700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -11300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 9,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120322,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 14,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 84600,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 59600,
+          "wins": 10,
+          "deal_ins": 0,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 900,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -24100,
+          "wins": 2,
+          "deal_ins": 3,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 8,
+            "pon": 7,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 12500,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -12500,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 8,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 2000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -23000,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 14,
+          "call_counts": {
+            "chi": 6,
+            "pon": 15,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120322,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 31100,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6100,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 3,
+            "daiminkan": 1,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 23800,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -1200,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 3600,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -21400,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 41500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16500,
+          "wins": 5,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120322,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 22400,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -2600,
+          "wins": 1,
+          "deal_ins": 0,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 9,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 6400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -18600,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 11,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 54500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 29500,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 16700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -8300,
+          "wins": 3,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 5,
+            "pon": 12,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120322,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 8800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -16200,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 13,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 63800,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 38800,
+          "wins": 7,
+          "deal_ins": 0,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 4,
+            "pon": 4,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 12600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -12400,
+          "wins": 3,
+          "deal_ins": 3,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 14800,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -10200,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 8,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120323,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 13,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 74500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 49500,
+          "wins": 9,
+          "deal_ins": 0,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 10500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -14500,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 12600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -12400,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 8,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 2400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -22600,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 13,
+          "call_counts": {
+            "chi": 5,
+            "pon": 13,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120323,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 33600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 8600,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 12,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 6700,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -18300,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 9,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 22600,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2400,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 37100,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 12100,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120323,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 19100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -5900,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 4,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 500,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -24500,
+          "wins": 0,
+          "deal_ins": 3,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 4,
+            "pon": 12,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 48400,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 23400,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 3,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 32000,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 7000,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 1,
+            "ankan": 1,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120323,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 14700,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -10300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 3,
+            "pon": 12,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 56300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 31300,
+          "wins": 6,
+          "deal_ins": 0,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 3,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 15600,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -9400,
+          "wins": 4,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 9,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 13400,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -11600,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 10,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120324,
+      "rotation": 0,
+      "dealer": 0,
+      "rounds": 12,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "rule-based-calls-v1",
+          "score": 67500,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 42500,
+          "wins": 8,
+          "deal_ins": 0,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 3,
+            "pon": 3,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 10500,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -14500,
+          "wins": 2,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 6,
+            "pon": 6,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 12700,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -12300,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 7,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 9300,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -15700,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 12,
+          "call_counts": {
+            "chi": 4,
+            "pon": 13,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120324,
+      "rotation": 1,
+      "dealer": 0,
+      "rounds": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 21900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": -3100,
+          "wins": 2,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 7,
+            "pon": 10,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 16000,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -9000,
+          "wins": 1,
+          "deal_ins": 3,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 9,
+            "pon": 1,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 21100,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -3900,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 3,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "rule-based-calls-v1",
+          "score": 41000,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 16000,
+          "wins": 3,
+          "deal_ins": 0,
+          "rounds": 9,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120324,
+      "rotation": 2,
+      "dealer": 0,
+      "rounds": 10,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 6100,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -18900,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 9,
+            "pon": 4,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 22300,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -2700,
+          "wins": 1,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 5,
+            "pon": 8,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "rule-based-calls-v1",
+          "score": 37700,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 12700,
+          "wins": 2,
+          "deal_ins": 0,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 6,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 33900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 8900,
+          "wins": 2,
+          "deal_ins": 1,
+          "rounds": 10,
+          "call_counts": {
+            "chi": 8,
+            "pon": 12,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2026120324,
+      "rotation": 3,
+      "dealer": 0,
+      "rounds": 11,
+      "seats": [
+        {
+          "seat": 0,
+          "policy": "mixed-imitation-calls-v1",
+          "score": 7800,
+          "engine_rank": 4,
+          "rank": 4.0,
+          "score_delta": -17200,
+          "wins": 0,
+          "deal_ins": 2,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 4,
+            "pon": 14,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 1
+          }
+        },
+        {
+          "seat": 1,
+          "policy": "rule-based-calls-v1",
+          "score": 46300,
+          "engine_rank": 1,
+          "rank": 1.0,
+          "score_delta": 21300,
+          "wins": 5,
+          "deal_ins": 0,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 3,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 2,
+          "policy": "mjsoul-imitation-calls-v1",
+          "score": 31900,
+          "engine_rank": 2,
+          "rank": 2.0,
+          "score_delta": 6900,
+          "wins": 4,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 5,
+            "pon": 5,
+            "daiminkan": 0,
+            "ankan": 1,
+            "kakan": 0
+          }
+        },
+        {
+          "seat": 3,
+          "policy": "tenhou-imitation-calls-v1",
+          "score": 14000,
+          "engine_rank": 3,
+          "rank": 3.0,
+          "score_delta": -11000,
+          "wins": 0,
+          "deal_ins": 1,
+          "rounds": 11,
+          "call_counts": {
+            "chi": 7,
+            "pon": 2,
+            "daiminkan": 0,
+            "ankan": 0,
+            "kakan": 0
+          }
+        }
+      ]
+    }
+  ],
+  "data_rights": "Source dataset cards label rights as other; source game-log rights remain unresolved. Checkpoints and source logs are not included in this public report.",
+  "limitations": [
+    "Finite-sample performance at this four-policy table; not a rating or general strength ranking",
+    "100 matches at default settings comprise 25 seed blocks; four rotations within each block are correlated",
+    "Cyclic rotations balance seats and initial dealer but retain each policy's relative opponent order",
+    "Policies alter subsequent trajectories despite identical seed and initial conditions",
+    "Mean midrank is primary; mean engine rank uses the engine's distinct tie-breaking semantics",
+    "Deal-ins count ron claims per round; multiple ron can count several claims on one discard",
+    "Imitation agreement and playing strength measure different outcomes",
+    "No confidence intervals or statistical significance claims are made",
+    "The fixed 80/20 weight blend is an experimental choice, not an optimized mixing ratio",
+    "The report excludes concealed hands, actions, full event logs, private source logs, and identifiers"
+  ]
+}
