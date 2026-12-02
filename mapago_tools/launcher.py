@@ -1,9 +1,12 @@
 """Windows desktop launcher for the existing loopback game server."""
 
 import json
+import argparse
 import os
 import re
 import secrets
+import subprocess
+import sys
 import threading
 import time
 import webbrowser
@@ -126,10 +129,17 @@ def main():
     import tkinter as tk
     from tkinter import messagebox, ttk
 
+    parser = argparse.ArgumentParser(description='마파고 실행기')
+    parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--no-browser', action='store_true')
+    args = parser.parse_args()
     root = tk.Tk()
     root.withdraw()
     directory = Path(os.environ.get('LOCALAPPDATA', Path.home() / 'AppData' / 'Local')) / 'Mapago'
-    runtime = LocalRuntime(directory)
+    runtime = LocalRuntime(directory, port=args.port)
+    source_root = getattr(sys, '_mapago_source_root', None)
+    restart = False
+    restart_port = None
     try:
         try:
             origin = runtime.start()
@@ -152,6 +162,29 @@ def main():
         address.pack(fill='x', pady=4)
         status = tk.StringVar(value='브라우저에서 대국을 시작하세요.')
         ttk.Label(frame, textvariable=status).pack(anchor='w', pady=6)
+        if source_root:
+            from mapago_tools.development import SourceWatch
+            watcher = SourceWatch(source_root)
+            runtime.server.development_revision = secrets.token_hex(16)
+            ttk.Label(frame, text='개발 모드 · 소스 자동 반영\nPython 변경 시 대국이 초기화됩니다.').pack(anchor='w', pady=6)
+
+            def watch_sources():
+                nonlocal restart, restart_port
+                try:
+                    change = watcher.poll()
+                    if change == 'python':
+                        watcher.check_syntax()
+                        restart, restart_port = True, runtime.server.server_port
+                        root.destroy()
+                        return
+                    if change == 'web':
+                        runtime.server.development_revision = secrets.token_hex(16)
+                        status.set('웹 화면 수정 반영 · 브라우저를 새로고침합니다.')
+                except (OSError, SyntaxError) as exc:
+                    status.set(f'소스 수정 대기 · {type(exc).__name__}')
+                root.after(750, watch_sources)
+
+            root.after(750, watch_sources)
 
         def open_browser():
             try:
@@ -168,7 +201,8 @@ def main():
         ttk.Button(frame, text='마파고 종료', command=stop).pack(fill='x', pady=4)
         root.protocol('WM_DELETE_WINDOW', stop)
         root.deiconify()
-        root.after(100, open_browser)
+        if not args.no_browser:
+            root.after(100, open_browser)
         root.mainloop()
     except Exception as exc:
         messagebox.showerror('마파고 실행 오류', f'실행하지 못했습니다.\n{type(exc).__name__}: {exc}', parent=root)
@@ -178,6 +212,10 @@ def main():
             root.destroy()
         except tk.TclError:
             pass
+    if restart:
+        subprocess.Popen([sys.executable, '--no-browser', '--port', str(restart_port)],
+                         env={**os.environ, 'PYINSTALLER_RESET_ENVIRONMENT': '1'},
+                         creationflags=subprocess.CREATE_NO_WINDOW)
 
 
 if __name__ == '__main__':

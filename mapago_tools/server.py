@@ -77,6 +77,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(200, (WEB_ROOT / filename).read_bytes(), mime)
             elif self.path == '/api/rules':
                 self.respond(200, rule_catalog())
+            elif self.path == '/api/dev-version' and hasattr(self.server, 'development_revision'):
+                self.respond(200, {'revision': self.server.development_revision})
             elif self.path in ("/api/game", "/api/replay"):
                 with self.server.lock:
                     game = self.session()

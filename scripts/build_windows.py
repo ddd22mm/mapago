@@ -70,6 +70,9 @@ def main():
     archive = Path(shutil.make_archive(str(output / 'mapago-windows-x64'), 'zip', output, bundle.name))
     checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
     archive.with_suffix('.zip.sha256').write_text(f'{checksum}  {archive.name}\n', encoding='ascii')
+    # This PC's folder uses live source. Keep this absolute path out of the ZIP.
+    (bundle / 'mapago-development.json').write_text(
+        json.dumps({'source_root': str(ROOT)}, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps({'zip': str(archive), 'bytes': archive.stat().st_size, 'sha256': checksum}, ensure_ascii=False))
 
 

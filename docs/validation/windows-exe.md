@@ -1,5 +1,26 @@
 # Windows exe 시험 배포 검증
 
+## 이 PC의 개발 소스 자동 반영 · 2026-12-02
+
+사용자 요청 범위는 이 PC 한정이다. 빌드 폴더의 exe에만 개발 설정을 두고,
+앱 모듈과 웹 파일을 저장소에서 읽는다. 엔진·표준 라이브러리는 동봉 런타임을 쓴다.
+ZIP 생성 후 설정을 기록하므로 배포 ZIP에는 절대 소스 경로나 개발 설정이 없다.
+
+실제 frozen exe를 Python 경로 없이 기동한 상태에서 웹 HTML에 임시 속성을 넣어,
+새로고침 조작 없이 브라우저 DOM에 나타나는 것을 확인했다. 웹 변경 뒤 대국 세션은 유지됐다.
+Python 서버의 응답 헤더를 임시로 바꾼 뒤 재빌드 없이 해당 값이 실제 응답에 나타났고,
+같은 포트로 자동 재시작·브라우저 자동 새로고침·기존 세션 초기화도 확인했다.
+검증용 변경은 모두 원복했다. JS 페이지 오류는 없었다.
+두 번 연속 같은 파일 상태를 확인한 뒤 적용해 저장 중간의 반복 반영을 줄인다.
+문법 오류가 있으면 기존 서버를 유지하고 실행 창에 수정 대기를 표시한다.
+
+변경 감지와 pyc 우회 테스트 2개 통과, 독립 검토에서 차단 문제 없음.
+최종 전체 테스트 80개 통과(46.643초), JavaScript 구문·diff 검사 통과.
+연속 재시작 중 종료되는 경우를 확인해 PyInstaller 재시작 환경을 명시적으로 초기화했다.
+보완 후 실제 exe에서 Python 변경 3회와 원복의 연속 재시작을 확인했다.
+[공식 재시작 안내](https://pyinstaller.org/en/stable/common-issues-and-pitfalls.html#using-sys-executable-to-spawn-subprocesses-that-outlive-the-application-process-implementing-application-restart)를 따랐다.
+원격 배포 업데이트·새 의존성 자동 동봉·exe 진입 코드의 자동 교체는 범위 밖이다.
+
 검증일: 2026-12-02. Windows 11 x64(10.0.26300), CPython 3.12.16,
 python-build-standalone 20261026, PyInstaller 6.22.3 / hooks 2026.10,
 RiichiEnv 0.4.11. 실제 실행 파일은 콘솔 없는 폴더형이다.

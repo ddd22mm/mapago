@@ -735,3 +735,19 @@ for (let seat = 1; seat < 4; seat++)
     ...Array.from({ length: 13 }, () => el("span", "back-tile")),
   );
 recover();
+
+// Workspace exe only. Packaged releases return 404 and do not poll.
+(async function watchDevelopment() {
+  let revision;
+  try {
+    const response = await fetch('/api/dev-version');
+    if (!response.ok) return;
+    revision = (await response.json()).revision;
+  } catch { return; }
+  setInterval(async () => {
+    try {
+      const response = await fetch('/api/dev-version');
+      if (response.ok && (await response.json()).revision !== revision) location.reload();
+    } catch { /* Wait for the development server to restart. */ }
+  }, 1000);
+})();
