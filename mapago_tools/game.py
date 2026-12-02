@@ -4,7 +4,7 @@ import copy
 import secrets
 from importlib.metadata import version
 
-from riichienv import ActionType
+from riichienv import ActionType, calculate_shanten
 from riichienv.convert import tid_to_mjai
 
 from mapago_tools.bots import create_bots
@@ -18,6 +18,20 @@ ACTION_NAMES = {
     int(ActionType.ANKAN): "암깡", int(ActionType.KAKAN): "가깡",
     int(ActionType.KYUSHU_KYUHAI): "구종구패",
 }
+
+
+def tenpai_display(hand, actions):
+    """Own hand shape only; readiness does not imply a legal win or riichi."""
+    previews = {}
+    for action in actions:
+        if action['kind'] == int(ActionType.DISCARD):
+            rest = list(hand)
+            rest.remove(action['tile_id'])
+            previews[str(action['tile_id'])] = calculate_shanten(rest) == 0
+    return {
+        'current': calculate_shanten(hand) == 0 if len(hand) % 3 == 1 else None,
+        'discards': previews,
+    }
 
 
 class InvalidAction(ValueError):
@@ -212,6 +226,7 @@ class GameSession:
             "viewer": 0, "rule": self.rule, "bot_policy": self.policy,
             "mode": self.mode, "rule_options": copy.deepcopy(self.rule_options),
             "state": state, "actions": actions,
+            "tenpai": tenpai_display(state['hands'][0], actions) if not done else None,
             "round": {**{key: start[key] for key in ("bakaze", "kyoku", "honba", "oya")},
                       'seq': round_events[0]['seq']},
             'previous_round': copy.deepcopy(previous_round),

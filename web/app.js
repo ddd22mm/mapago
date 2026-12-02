@@ -10,6 +10,8 @@ let game = null,
   baseRule = "mjsoul",
   pendingRules = {};
 const AI_DELAY_MS = 1500;
+let showTenpai = true;
+try { showTenpai = localStorage.getItem("mapago.show-tenpai.v1") !== "off"; } catch {}
 const modeNames = { east: "동풍전", hanchan: "반장전", kyoku: "한 국 연습" };
 const roundName = (r) => `${{ E: "동", S: "남", W: "서", N: "북" }[r.bakaze]}${r.kyoku}국`;
 const winds = ["東", "南", "西", "北"],
@@ -308,6 +310,7 @@ function render() {
     selected = discards.some((a) => a.tile_id === hand.at(-1))
       ? hand.at(-1)
       : (discards[0]?.tile_id ?? null);
+  renderTenpai();
   $("hand").replaceChildren();
   const sorted = [...hand].sort((a, b) => a - b);
   let drawn = null;
@@ -440,6 +443,15 @@ function render() {
 function cancelAi() {
   clearTimeout(aiTimer);
   aiTimer = null;
+}
+function renderTenpai() {
+  const status = $("tenpai-status"), info = game?.tenpai;
+  const preview = selected !== null && info &&
+    Object.hasOwn(info.discards, String(selected));
+  const ready = preview ? info.discards[String(selected)] : info?.current;
+  status.hidden = !showTenpai || typeof ready !== "boolean";
+  status.textContent = status.hidden ? "" :
+    `${preview ? "선택패 타패 후 · " : ""}텐파이 ${ready ? "O" : "X"}`;
 }
 function scheduleAi() {
   if (game?.status !== "thinking" || busy || aiTimer !== null || document.querySelector("dialog[open]")) return;
@@ -611,6 +623,13 @@ async function setup() {
   finally { setBusy(false); }
 }
 $("rule").onchange = selectPreset;
+$("show-tenpai").value = showTenpai ? "on" : "off";
+$("show-tenpai").onchange = () => {
+  showTenpai = $("show-tenpai").value === "on";
+  try { localStorage.setItem("mapago.show-tenpai.v1", showTenpai ? "on" : "off"); }
+  catch { $("preset-note").textContent = "표시 설정은 적용됐지만 브라우저에 저장하지 못했습니다."; }
+  renderTenpai();
+};
 $("save-preset").onclick = () => {
   const name = $("preset-name").value.trim();
   if (!name) { $("preset-note").textContent = "프리셋 이름을 입력하세요."; return; }
