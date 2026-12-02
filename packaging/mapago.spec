@@ -6,7 +6,7 @@ root = Path(SPECPATH).parent
 a = Analysis(
     [str(root / 'scripts' / 'mapago_entry.py')],
     pathex=[str(root)],
-    datas=[(str(root / 'web'), 'web')] + copy_metadata('riichienv'),
+    datas=[(str(root / 'web'), 'web'), (str(root / 'pyproject.toml'), '.')] + copy_metadata('riichienv'),
     hiddenimports=[],
     excludes=['numpy', 'mahjong', 'zstandard', 'riichienv.visualizer'],
     noarchive=False,

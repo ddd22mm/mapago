@@ -1,5 +1,26 @@
 # Windows exe 시험 배포 검증
 
+## GitHub 배포 버전 확인 · 2026-12-02
+
+현재 앱 버전은 pyproject.toml project.version을 읽는다. 배포 ZIP에 manifest를
+포함하고 build-info.json에 app_version도 기록한다. GitHub latest Release의
+vX.Y.Z/X.Y.Z 태그와 숫자로 비교한다. 낮으면 업데이트 필요, 같으면 최신,
+높으면 앞선 개발 버전이다. 미배포와 네트워크 실패를 최신 상태로 표시하지 않는다.
+대국과 무관한 백그라운드 스레드에서 조회하며 Tk 갱신은 메인 스레드 큐에서 수행한다.
+버튼은 고정 저장소의 배포 페이지를 열고 실행 파일 다운로드·교체는 하지 않는다.
+
+공개 GitHub API에서 저장소 조회 200·latest Release 404를 확인했다.
+실제 v0.2.0 Release를 발행하지 않았으며, 새 버전 안내의 양성 경로는 통제한
+릴리스 응답으로 검증했다. 실제 Tk 실행 창의 현재 0.1.0·최신 0.2.0·업데이트 필요
+문구와 버튼 호출 주소 /releases/tag/v0.2.0을 확인했다. 실제 GitHub에 해당
+미발행 태그가 존재하거나 다운로드 가능하다는 뜻은 아니다.
+
+버전 비교·숫자 순서·앞선 개발 버전·잘못된 태그·draft/prerelease·404/403/오프라인·
+고정 저장소 링크 테스트 5개 통과. 전체 85개 통과(47.242초).
+독립 검토에서 차단 문제는 없었다. ZIP을 해제한 frozen exe의 별도 Python 경로 없는
+기동·중복 실행·종료 취소·종료·재시작·강제 종료 복구도 재검증했다.
+[GitHub 공식 Release API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)를 기준으로 구현했다.
+
 ## 이 PC의 개발 소스 자동 반영 · 2026-12-02
 
 사용자 요청 범위는 이 PC 한정이다. 빌드 폴더의 exe에만 개발 설정을 두고,

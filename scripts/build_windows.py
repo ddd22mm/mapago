@@ -8,6 +8,7 @@ import ssl
 import struct
 import subprocess
 import sys
+import tomllib
 import zlib
 from importlib.metadata import distribution, version
 from pathlib import Path
@@ -57,6 +58,7 @@ def main():
         sources.extend(path for path in (ROOT / directory).rglob('*')
                        if path.is_file() and '__pycache__' not in path.parts and path.suffix != '.pyc')
     metadata = {
+        'app_version': tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['project']['version'],
         'platform': 'windows-x64', 'python': platform.python_version(),
         'riichienv': version('riichienv'), 'pyinstaller': version('pyinstaller'),
         'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),

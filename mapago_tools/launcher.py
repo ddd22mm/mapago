@@ -3,6 +3,7 @@
 import json
 import argparse
 import os
+import queue
 import re
 import secrets
 import subprocess
@@ -155,6 +156,44 @@ def main():
         frame = ttk.Frame(root, padding=22)
         frame.pack(fill='both', expand=True)
         ttk.Label(frame, text='마파고', font=('Malgun Gothic', 16, 'bold')).pack(anchor='w')
+        from mapago_tools.updates import RELEASES_URL, check_latest, current_version
+        installed_version = current_version()
+        version_text = tk.StringVar(value=f'현재 버전 {installed_version} · 최신 배포 확인 중')
+        ttk.Label(frame, textvariable=version_text).pack(anchor='w', pady=(8, 4))
+        release_url = RELEASES_URL
+        results = queue.Queue()
+
+        def open_github():
+            try:
+                if webbrowser.open(release_url):
+                    return
+            except OSError:
+                pass
+            messagebox.showinfo('마파고 업데이트', f'브라우저에서 다음 주소를 여세요.\n{release_url}', parent=root)
+
+        def poll_update():
+            nonlocal release_url
+            try:
+                result = results.get_nowait()
+            except queue.Empty:
+                root.after(100, poll_update)
+                return
+            release_url = result['url']
+            latest = result['latest'] or '확인되지 않음'
+            version_text.set(f'현재 버전 {installed_version} · 최신 배포 {latest}\n{result["message"]}')
+            github_button.configure(text='업데이트 · GitHub 열기' if result['status'] == 'update' else 'GitHub 배포 페이지 열기')
+            check_button.configure(state='normal')
+
+        def check_updates():
+            check_button.configure(state='disabled')
+            version_text.set(f'현재 버전 {installed_version} · 최신 배포 확인 중')
+            threading.Thread(target=lambda: results.put(check_latest(installed_version)), daemon=True).start()
+            root.after(100, poll_update)
+
+        github_button = ttk.Button(frame, text='GitHub 배포 페이지 열기', command=open_github)
+        github_button.pack(fill='x', pady=3)
+        check_button = ttk.Button(frame, text='버전 다시 확인', command=check_updates)
+        check_button.pack(fill='x', pady=3)
         ttk.Label(frame, text='이 창이 열려 있는 동안 대국 서버가 실행됩니다.').pack(anchor='w', pady=(10, 6))
         address = ttk.Entry(frame, width=43)
         address.insert(0, origin)
@@ -201,6 +240,7 @@ def main():
         ttk.Button(frame, text='마파고 종료', command=stop).pack(fill='x', pady=4)
         root.protocol('WM_DELETE_WINDOW', stop)
         root.deiconify()
+        root.after(100, check_updates)
         if not args.no_browser:
             root.after(100, open_browser)
         root.mainloop()
