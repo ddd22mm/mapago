@@ -6,7 +6,35 @@
 
 ## 대국 화면 실행
 
-### Windows 더블클릭 실행
+### Windows exe 실행 · 시험 배포
+
+`artifacts/windows/mapago-windows-x64.zip`을 모두 풀고 폴더 안의 **`마파고.exe`**를 더블클릭합니다.
+Python·Docker를 별도로 설치하지 않고 로컬 서버와 기본 브라우저를 실행합니다.
+이 저장소에서 생성한 폴더를 바로 쓸 때는 `artifacts/windows/마파고/마파고.exe`를 실행합니다.
+ZIP·exe는 빌드 산출물이며 Git에는 포함하지 않습니다.
+
+- 실행 창의 **대국 화면 열기**로 다시 접속하고, **마파고 종료** 또는 창 닫기로 서버를 종료합니다.
+  브라우저 탭만 닫으면 서버는 유지됩니다. 서버 종료 시 진행 중인 대국은 사라집니다.
+- exe와 `_internal` 등 폴더 전체를 함께 보관합니다. 바탕화면에는 exe의 바로가기를 만드세요.
+- 중복 실행은 기존 화면을 엽니다. 8765가 사용 중이면 다른 포트를 자동 선택합니다.
+  포트가 바뀌면 브라우저의 표시 설정·사용자 프리셋 저장 공간도 달라집니다.
+- 실행 잠금·접속 주소는 `%LOCALAPPDATA%\Mapago`에 두며 설치 폴더에 쓰지 않습니다.
+- 업데이트는 실행 창을 종료한 뒤 새 ZIP을 다른 폴더에 모두 풀어 실행합니다.
+- Windows x64 개발 PC에서 검증했습니다. Python·Docker가 없는 깨끗한 Windows 실기 검증과 코드 서명은 남아 있습니다.
+
+빌드할 때만 개발용 Python·uv·빌드 의존성이 필요합니다. 검토한 런타임은
+uv의 Python 3.12.16 / python-build-standalone `20261026` Windows x64입니다.
+런타임 변경 시 네이티브 라이브러리 고지를 재검토해야 합니다.
+
+```powershell
+.\.tools\uv.exe run --locked --group build python scripts/build_windows.py
+```
+
+출력: 위 폴더·ZIP·`mapago-windows-x64.zip.sha256`. 버전·소스 해시는 ZIP의
+`build-info.json`, 의존성 고지는 `licenses/`에 있습니다. 학습 모델·원본 패보는 동봉하지 않습니다.
+검증 범위는 [Windows exe 기록](docs/validation/windows-exe.md)을 참고하세요.
+
+### Windows 더블클릭 실행 · Docker 개발용
 
 Docker Desktop 설치 후 프로젝트 폴더의 **`마파고.cmd`를 더블클릭**합니다.
 Docker Desktop이 꺼져 있으면 자동 실행하고, 서버 준비가 끝나면 기본 브라우저를 엽니다.
